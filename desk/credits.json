@@ -180,5 +180,8 @@
         "~cafe-kit-artisan"
       ]
     }
-  }
+  },
+  "schema": "loopfunder-desk-credits-v1",
+  "slug": "cozy-cafe-kit",
+  "source": "https://loopfunder.com/api/desk?action=board&project=cozy-cafe-kit"
 }
