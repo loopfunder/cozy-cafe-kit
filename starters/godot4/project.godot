@@ -1,0 +1,16 @@
+; Engine configuration file.
+; Cozy Cafe Kit — Godot 4 Starter Project (CC0-1.0 Assets / Apache-2.0 Code)
+
+config_version=5
+
+[application]
+
+config/name="Cozy Cafe Kit Starter"
+config/description="30-piece CC0-1.0 Cozy Cafe game-jam starter scene for Godot 4."
+run/main_scene="res://scenes/main.tscn"
+config/features=PackedStringArray("4.3", "Forward Plus")
+
+[rendering]
+
+anti_aliasing/quality/msaa_3d=2
+lights_and_shadows/directional_shadow/size=4096

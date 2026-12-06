@@ -1,0 +1,8 @@
+{
+  "id": "c002",
+  "title": "Burr Coffee Grinder",
+  "brief": "Heavy espresso-iron commercial burr grinder with clear conical bean hopper, roasted beans, brass collar, and portafilter fork.",
+  "slot_path": "parts/c002",
+  "licence": "CC0-1.0",
+  "handle": "~cafe-kit-artisan"
+}

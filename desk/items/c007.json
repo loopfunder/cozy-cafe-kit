@@ -1,0 +1,8 @@
+{
+  "id": "c007",
+  "title": "Bentwood Cafe Chair",
+  "brief": "Classic steam-bent walnut cafe chair with arched loop backrest, inner U-brace, contoured round seat, and circular leg stretcher.",
+  "slot_path": "parts/c007",
+  "licence": "CC0-1.0",
+  "handle": "~cafe-kit-artisan"
+}

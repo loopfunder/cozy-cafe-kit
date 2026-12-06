@@ -1,0 +1,8 @@
+{
+  "id": "c013",
+  "title": "Latte Art Mug",
+  "brief": "Wide sage-glazed stoneware cafe latte mug with chamfered foot ring, strap handle, and sculpted rosetta foam art.",
+  "slot_path": "parts/c013",
+  "licence": "CC0-1.0",
+  "handle": "~cafe-kit-artisan"
+}

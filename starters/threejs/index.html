@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Cozy Cafe Kit — Three.js 30-Prop Starter</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #16120f; color: #f4efe6; font-family: system-ui, -apple-system, sans-serif; }
+    #app { position: fixed; inset: 0; }
+    .hud {
+      position: fixed; top: 14px; left: 14px; z-index: 10;
+      background: rgba(24, 19, 15, 0.86); border: 1px solid rgba(217, 155, 67, 0.35);
+      border-radius: 12px; padding: 12px 14px; max-width: 310px; backdrop-filter: blur(8px);
+    }
+    .hud h1 { margin: 0 0 4px; font-size: 16px; color: #f7c97a; }
+    .hud p { margin: 0 0 8px; font-size: 12px; color: #cbc0b2; line-height: 1.45; }
+    .row { display: flex; gap: 6px; flex-wrap: wrap; }
+    button {
+      background: #2b231d; color: #f4efe6; border: 1px solid #4a3c30; border-radius: 7px;
+      padding: 6px 10px; font-size: 12px; cursor: pointer; font-weight: 600;
+    }
+    button:hover { border-color: #d99b43; }
+    button.active { background: #d99b43; color: #16120f; border-color: #d99b43; }
+    #status { margin-top: 8px; font-size: 11px; color: #b8aa99; font-family: ui-monospace, monospace; }
+  </style>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.172.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.172.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div id="app"></div>
+  <div class="hud">
+    <h1>Cozy Cafe Kit — Three.js Starter</h1>
+    <p>All 30 CC0-1.0 cafe props loaded into one walkable corner cafe. Drag to orbit, scroll to zoom, or use WASD to stroll.</p>
+    <div class="row">
+      <button id="btn-hero" class="active">Hero View</button>
+      <button id="btn-bar">Espresso Bar</button>
+      <button id="btn-booth">Bistro Booth</button>
+      <button id="btn-lights">Evening Glow</button>
+    </div>
+    <div id="status">Loading 30 props…</div>
+  </div>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

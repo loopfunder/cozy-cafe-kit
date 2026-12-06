@@ -1,0 +1,13 @@
+{
+  "name": "cozy-cafe-kit",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "check": "node tools/desk-check/local.mjs",
+    "rubric": "node tools/gauntlet-rubric.mjs",
+    "registry": "node tools/registry/build-parts-index.mjs --local",
+    "formats": "node tools/remix/build-formats.mjs --out dist/formats --usdz --verify",
+    "release": "node tools/remix/build-release.mjs --usdz --verify"
+  }
+}

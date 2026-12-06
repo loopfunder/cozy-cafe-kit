@@ -1,0 +1,37 @@
+extends Camera3D
+## Simple WASD + Right-Mouse look walkthrough camera for the Cozy Cafe Kit Godot 4 starter.
+
+@export var move_speed: float = 3.2
+@export var mouse_sensitivity: float = 0.003
+
+var _yaw: float = 0.0
+var _pitch: float = 0.0
+var _looking: bool = false
+
+
+func _ready() -> void:
+	look_at(Vector3(-0.35, 0.92, -0.55), Vector3.UP)
+	_yaw = rotation.y
+	_pitch = rotation.x
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_RIGHT:
+		_looking = event.pressed
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED if _looking else Input.MOUSE_MODE_VISIBLE
+	elif event is InputEventMouseMotion and _looking:
+		_yaw -= event.relative.x * mouse_sensitivity
+		_pitch = clamp(_pitch - event.relative.y * mouse_sensitivity, -1.35, 1.35)
+		rotation = Vector3(_pitch, _yaw, 0.0)
+
+
+func _process(delta: float) -> void:
+	var dir := Vector3.ZERO
+	if Input.is_key_pressed(KEY_W): dir -= transform.basis.z
+	if Input.is_key_pressed(KEY_S): dir += transform.basis.z
+	if Input.is_key_pressed(KEY_A): dir -= transform.basis.x
+	if Input.is_key_pressed(KEY_D): dir += transform.basis.x
+	if Input.is_key_pressed(KEY_E): dir += Vector3.UP
+	if Input.is_key_pressed(KEY_Q): dir -= Vector3.UP
+	if dir.length_squared() > 0.0:
+		global_position += dir.normalized() * move_speed * delta

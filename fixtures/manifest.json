@@ -1,0 +1,13 @@
+{
+  "valid": {
+    "item_id": "c001",
+    "slot_path": "parts/c001",
+    "fixture_path": "fixtures/valid/c001"
+  },
+  "invalid": {
+    "item_id": "c001",
+    "slot_path": "parts/c001",
+    "fixture_path": "fixtures/invalid/c001",
+    "reason": "fails checker validation"
+  }
+}

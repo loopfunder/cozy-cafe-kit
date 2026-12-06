@@ -1,0 +1,614 @@
+{
+  "version": 1,
+  "project": "cozy-cafe-kit",
+  "generated_by": "tools/registry/build-parts-index.mjs",
+  "counts": {
+    "total": 30,
+    "built": 30,
+    "open": 0
+  },
+  "credits": [
+    {
+      "id": "c001",
+      "title": "Commercial Espresso Machine",
+      "maker": "~cafe-kit-artisan"
+    },
+    {
+      "id": "c002",
+      "title": "Burr Coffee Grinder",
+      "maker": "~cafe-kit-artisan"
+    },
+    {
+      "id": "c003",
+      "title": "Glass Pastry Display Case",
+      "maker": "~cafe-kit-artisan"
+    },
+    {
+      "id": "c004",
+      "title": "L-Shaped Espresso Counter",
+      "maker": "~cafe-kit-artisan"
+    },
+    {
+      "id": "c005",
+      "title": "Chalkboard Menu Easel",
+      "maker": "~cafe-kit-artisan"
+    },
+    {
+      "id": "c006",
+      "title": "Round Bistro Table",
+      "maker": "~cafe-kit-artisan"
+    },
+    {
+      "id": "c007",
+      "title": "Bentwood Cafe Chair",
+      "maker": "~cafe-kit-artisan"
+    },
+    {
+      "id": "c008",
+      "title": "Tufted Booth Bench",
+      "maker": "~cafe-kit-artisan"
+    },
+    {
+      "id": "c009",
+      "title": "Brass Barstool",
+      "maker": "~cafe-kit-artisan"
+    },
+    {
+      "id": "c010",
+      "title": "Pendant Globe Lamp",
+      "maker": "~cafe-kit-artisan"
+    },
+    {
+      "id": "c011",
+      "title": "Warm Wall Sconce",
+      "maker": "~cafe-kit-artisan"
+    },
+    {
+      "id": "c012",
+      "title": "Ceramic Espresso Cup and Saucer",
+      "maker": "~cafe-kit-artisan"
+    },
+    {
+      "id": "c013",
+      "title": "Latte Art Mug",
+      "maker": "~cafe-kit-artisan"
+    },
+    {
+      "id": "c014",
+      "title": "Pour-Over Carafe",
+      "maker": "~cafe-kit-artisan"
+    },
+    {
+      "id": "c015",
+      "title": "Croissant and Muffin Tray",
+      "maker": "~cafe-kit-artisan"
+    },
+    {
+      "id": "c016",
+      "title": "Vintage Brass Cash Register",
+      "maker": "~cafe-kit-artisan"
+    },
+    {
+      "id": "c017",
+      "title": "Wooden Bookshelf Wall Unit",
+      "maker": "~cafe-kit-artisan"
+    },
+    {
+      "id": "c018",
+      "title": "Potted Monstera Plant",
+      "maker": "~cafe-kit-artisan"
+    },
+    {
+      "id": "c019",
+      "title": "Hanging Pothos Planter",
+      "maker": "~cafe-kit-artisan"
+    },
+    {
+      "id": "c020",
+      "title": "Striped Cafe Storefront Awning",
+      "maker": "~cafe-kit-artisan"
+    },
+    {
+      "id": "c021",
+      "title": "Arched Paned Window Frame",
+      "maker": "~cafe-kit-artisan"
+    },
+    {
+      "id": "c022",
+      "title": "Paneled Cafe Door",
+      "maker": "~cafe-kit-artisan"
+    },
+    {
+      "id": "c023",
+      "title": "Checkered Floor Tile Slab",
+      "maker": "~cafe-kit-artisan"
+    },
+    {
+      "id": "c024",
+      "title": "Wainscoting Wall Panel",
+      "maker": "~cafe-kit-artisan"
+    },
+    {
+      "id": "c025",
+      "title": "Outdoor Bistro Chalkboard",
+      "maker": "~cafe-kit-artisan"
+    },
+    {
+      "id": "c026",
+      "title": "Napkin and Sugar Caddy",
+      "maker": "~cafe-kit-artisan"
+    },
+    {
+      "id": "c027",
+      "title": "Vintage Wall Clock",
+      "maker": "~cafe-kit-artisan"
+    },
+    {
+      "id": "c028",
+      "title": "Warm Illuminated Open Sign",
+      "maker": "~cafe-kit-artisan"
+    },
+    {
+      "id": "c029",
+      "title": "Coffee Bean Burlap Sack",
+      "maker": "~cafe-kit-artisan"
+    },
+    {
+      "id": "c030",
+      "title": "Wooden Coat Rack",
+      "maker": "~cafe-kit-artisan"
+    }
+  ],
+  "items": [
+    {
+      "id": "c001",
+      "item_id": "c001",
+      "title": "Commercial Espresso Machine",
+      "category": null,
+      "built": true,
+      "builder": "~cafe-kit-artisan",
+      "part": {
+        "slot": "c001",
+        "title": "Commercial Espresso Machine",
+        "licence": "CC0-1.0",
+        "handle": "~cafe-kit-artisan",
+        "attested_original": true
+      }
+    },
+    {
+      "id": "c002",
+      "item_id": "c002",
+      "title": "Burr Coffee Grinder",
+      "category": null,
+      "built": true,
+      "builder": "~cafe-kit-artisan",
+      "part": {
+        "slot": "c002",
+        "title": "Burr Coffee Grinder",
+        "licence": "CC0-1.0",
+        "handle": "~cafe-kit-artisan",
+        "attested_original": true
+      }
+    },
+    {
+      "id": "c003",
+      "item_id": "c003",
+      "title": "Glass Pastry Display Case",
+      "category": null,
+      "built": true,
+      "builder": "~cafe-kit-artisan",
+      "part": {
+        "slot": "c003",
+        "title": "Glass Pastry Display Case",
+        "licence": "CC0-1.0",
+        "handle": "~cafe-kit-artisan",
+        "attested_original": true
+      }
+    },
+    {
+      "id": "c004",
+      "item_id": "c004",
+      "title": "L-Shaped Espresso Counter",
+      "category": null,
+      "built": true,
+      "builder": "~cafe-kit-artisan",
+      "part": {
+        "slot": "c004",
+        "title": "L-Shaped Espresso Counter",
+        "licence": "CC0-1.0",
+        "handle": "~cafe-kit-artisan",
+        "attested_original": true
+      }
+    },
+    {
+      "id": "c005",
+      "item_id": "c005",
+      "title": "Chalkboard Menu Easel",
+      "category": null,
+      "built": true,
+      "builder": "~cafe-kit-artisan",
+      "part": {
+        "slot": "c005",
+        "title": "Chalkboard Menu Easel",
+        "licence": "CC0-1.0",
+        "handle": "~cafe-kit-artisan",
+        "attested_original": true
+      }
+    },
+    {
+      "id": "c006",
+      "item_id": "c006",
+      "title": "Round Bistro Table",
+      "category": null,
+      "built": true,
+      "builder": "~cafe-kit-artisan",
+      "part": {
+        "slot": "c006",
+        "title": "Round Bistro Table",
+        "licence": "CC0-1.0",
+        "handle": "~cafe-kit-artisan",
+        "attested_original": true
+      }
+    },
+    {
+      "id": "c007",
+      "item_id": "c007",
+      "title": "Bentwood Cafe Chair",
+      "category": null,
+      "built": true,
+      "builder": "~cafe-kit-artisan",
+      "part": {
+        "slot": "c007",
+        "title": "Bentwood Cafe Chair",
+        "licence": "CC0-1.0",
+        "handle": "~cafe-kit-artisan",
+        "attested_original": true
+      }
+    },
+    {
+      "id": "c008",
+      "item_id": "c008",
+      "title": "Tufted Booth Bench",
+      "category": null,
+      "built": true,
+      "builder": "~cafe-kit-artisan",
+      "part": {
+        "slot": "c008",
+        "title": "Tufted Booth Bench",
+        "licence": "CC0-1.0",
+        "handle": "~cafe-kit-artisan",
+        "attested_original": true
+      }
+    },
+    {
+      "id": "c009",
+      "item_id": "c009",
+      "title": "Brass Barstool",
+      "category": null,
+      "built": true,
+      "builder": "~cafe-kit-artisan",
+      "part": {
+        "slot": "c009",
+        "title": "Brass Barstool",
+        "licence": "CC0-1.0",
+        "handle": "~cafe-kit-artisan",
+        "attested_original": true
+      }
+    },
+    {
+      "id": "c010",
+      "item_id": "c010",
+      "title": "Pendant Globe Lamp",
+      "category": null,
+      "built": true,
+      "builder": "~cafe-kit-artisan",
+      "part": {
+        "slot": "c010",
+        "title": "Pendant Globe Lamp",
+        "licence": "CC0-1.0",
+        "handle": "~cafe-kit-artisan",
+        "attested_original": true
+      }
+    },
+    {
+      "id": "c011",
+      "item_id": "c011",
+      "title": "Warm Wall Sconce",
+      "category": null,
+      "built": true,
+      "builder": "~cafe-kit-artisan",
+      "part": {
+        "slot": "c011",
+        "title": "Warm Wall Sconce",
+        "licence": "CC0-1.0",
+        "handle": "~cafe-kit-artisan",
+        "attested_original": true
+      }
+    },
+    {
+      "id": "c012",
+      "item_id": "c012",
+      "title": "Ceramic Espresso Cup and Saucer",
+      "category": null,
+      "built": true,
+      "builder": "~cafe-kit-artisan",
+      "part": {
+        "slot": "c012",
+        "title": "Ceramic Espresso Cup and Saucer",
+        "licence": "CC0-1.0",
+        "handle": "~cafe-kit-artisan",
+        "attested_original": true
+      }
+    },
+    {
+      "id": "c013",
+      "item_id": "c013",
+      "title": "Latte Art Mug",
+      "category": null,
+      "built": true,
+      "builder": "~cafe-kit-artisan",
+      "part": {
+        "slot": "c013",
+        "title": "Latte Art Mug",
+        "licence": "CC0-1.0",
+        "handle": "~cafe-kit-artisan",
+        "attested_original": true
+      }
+    },
+    {
+      "id": "c014",
+      "item_id": "c014",
+      "title": "Pour-Over Carafe",
+      "category": null,
+      "built": true,
+      "builder": "~cafe-kit-artisan",
+      "part": {
+        "slot": "c014",
+        "title": "Pour-Over Carafe",
+        "licence": "CC0-1.0",
+        "handle": "~cafe-kit-artisan",
+        "attested_original": true
+      }
+    },
+    {
+      "id": "c015",
+      "item_id": "c015",
+      "title": "Croissant and Muffin Tray",
+      "category": null,
+      "built": true,
+      "builder": "~cafe-kit-artisan",
+      "part": {
+        "slot": "c015",
+        "title": "Croissant and Muffin Tray",
+        "licence": "CC0-1.0",
+        "handle": "~cafe-kit-artisan",
+        "attested_original": true
+      }
+    },
+    {
+      "id": "c016",
+      "item_id": "c016",
+      "title": "Vintage Brass Cash Register",
+      "category": null,
+      "built": true,
+      "builder": "~cafe-kit-artisan",
+      "part": {
+        "slot": "c016",
+        "title": "Vintage Brass Cash Register",
+        "licence": "CC0-1.0",
+        "handle": "~cafe-kit-artisan",
+        "attested_original": true
+      }
+    },
+    {
+      "id": "c017",
+      "item_id": "c017",
+      "title": "Wooden Bookshelf Wall Unit",
+      "category": null,
+      "built": true,
+      "builder": "~cafe-kit-artisan",
+      "part": {
+        "slot": "c017",
+        "title": "Wooden Bookshelf Wall Unit",
+        "licence": "CC0-1.0",
+        "handle": "~cafe-kit-artisan",
+        "attested_original": true
+      }
+    },
+    {
+      "id": "c018",
+      "item_id": "c018",
+      "title": "Potted Monstera Plant",
+      "category": null,
+      "built": true,
+      "builder": "~cafe-kit-artisan",
+      "part": {
+        "slot": "c018",
+        "title": "Potted Monstera Plant",
+        "licence": "CC0-1.0",
+        "handle": "~cafe-kit-artisan",
+        "attested_original": true
+      }
+    },
+    {
+      "id": "c019",
+      "item_id": "c019",
+      "title": "Hanging Pothos Planter",
+      "category": null,
+      "built": true,
+      "builder": "~cafe-kit-artisan",
+      "part": {
+        "slot": "c019",
+        "title": "Hanging Pothos Planter",
+        "licence": "CC0-1.0",
+        "handle": "~cafe-kit-artisan",
+        "attested_original": true
+      }
+    },
+    {
+      "id": "c020",
+      "item_id": "c020",
+      "title": "Striped Cafe Storefront Awning",
+      "category": null,
+      "built": true,
+      "builder": "~cafe-kit-artisan",
+      "part": {
+        "slot": "c020",
+        "title": "Striped Cafe Storefront Awning",
+        "licence": "CC0-1.0",
+        "handle": "~cafe-kit-artisan",
+        "attested_original": true
+      }
+    },
+    {
+      "id": "c021",
+      "item_id": "c021",
+      "title": "Arched Paned Window Frame",
+      "category": null,
+      "built": true,
+      "builder": "~cafe-kit-artisan",
+      "part": {
+        "slot": "c021",
+        "title": "Arched Paned Window Frame",
+        "licence": "CC0-1.0",
+        "handle": "~cafe-kit-artisan",
+        "attested_original": true
+      }
+    },
+    {
+      "id": "c022",
+      "item_id": "c022",
+      "title": "Paneled Cafe Door",
+      "category": null,
+      "built": true,
+      "builder": "~cafe-kit-artisan",
+      "part": {
+        "slot": "c022",
+        "title": "Paneled Cafe Door",
+        "licence": "CC0-1.0",
+        "handle": "~cafe-kit-artisan",
+        "attested_original": true
+      }
+    },
+    {
+      "id": "c023",
+      "item_id": "c023",
+      "title": "Checkered Floor Tile Slab",
+      "category": null,
+      "built": true,
+      "builder": "~cafe-kit-artisan",
+      "part": {
+        "slot": "c023",
+        "title": "Checkered Floor Tile Slab",
+        "licence": "CC0-1.0",
+        "handle": "~cafe-kit-artisan",
+        "attested_original": true
+      }
+    },
+    {
+      "id": "c024",
+      "item_id": "c024",
+      "title": "Wainscoting Wall Panel",
+      "category": null,
+      "built": true,
+      "builder": "~cafe-kit-artisan",
+      "part": {
+        "slot": "c024",
+        "title": "Wainscoting Wall Panel",
+        "licence": "CC0-1.0",
+        "handle": "~cafe-kit-artisan",
+        "attested_original": true
+      }
+    },
+    {
+      "id": "c025",
+      "item_id": "c025",
+      "title": "Outdoor Bistro Chalkboard",
+      "category": null,
+      "built": true,
+      "builder": "~cafe-kit-artisan",
+      "part": {
+        "slot": "c025",
+        "title": "Outdoor Bistro Chalkboard",
+        "licence": "CC0-1.0",
+        "handle": "~cafe-kit-artisan",
+        "attested_original": true
+      }
+    },
+    {
+      "id": "c026",
+      "item_id": "c026",
+      "title": "Napkin and Sugar Caddy",
+      "category": null,
+      "built": true,
+      "builder": "~cafe-kit-artisan",
+      "part": {
+        "slot": "c026",
+        "title": "Napkin and Sugar Caddy",
+        "licence": "CC0-1.0",
+        "handle": "~cafe-kit-artisan",
+        "attested_original": true
+      }
+    },
+    {
+      "id": "c027",
+      "item_id": "c027",
+      "title": "Vintage Wall Clock",
+      "category": null,
+      "built": true,
+      "builder": "~cafe-kit-artisan",
+      "part": {
+        "slot": "c027",
+        "title": "Vintage Wall Clock",
+        "licence": "CC0-1.0",
+        "handle": "~cafe-kit-artisan",
+        "attested_original": true
+      }
+    },
+    {
+      "id": "c028",
+      "item_id": "c028",
+      "title": "Warm Illuminated Open Sign",
+      "category": null,
+      "built": true,
+      "builder": "~cafe-kit-artisan",
+      "part": {
+        "slot": "c028",
+        "title": "Warm Illuminated Open Sign",
+        "licence": "CC0-1.0",
+        "handle": "~cafe-kit-artisan",
+        "attested_original": true
+      }
+    },
+    {
+      "id": "c029",
+      "item_id": "c029",
+      "title": "Coffee Bean Burlap Sack",
+      "category": null,
+      "built": true,
+      "builder": "~cafe-kit-artisan",
+      "part": {
+        "slot": "c029",
+        "title": "Coffee Bean Burlap Sack",
+        "licence": "CC0-1.0",
+        "handle": "~cafe-kit-artisan",
+        "attested_original": true
+      }
+    },
+    {
+      "id": "c030",
+      "item_id": "c030",
+      "title": "Wooden Coat Rack",
+      "category": null,
+      "built": true,
+      "builder": "~cafe-kit-artisan",
+      "part": {
+        "slot": "c030",
+        "title": "Wooden Coat Rack",
+        "licence": "CC0-1.0",
+        "handle": "~cafe-kit-artisan",
+        "attested_original": true
+      }
+    }
+  ]
+}

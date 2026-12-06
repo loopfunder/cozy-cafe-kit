@@ -1,0 +1,539 @@
+{
+  "schema": "loopfunder-pbr-manifest-v1",
+  "kit": "cozy-cafe-kit",
+  "resolution": 1024,
+  "materials": {
+    "warm_walnut_wood": {
+      "description": "Rich honey-walnut wood planks and furniture grain",
+      "properties": {},
+      "textures": {
+        "albedo": {
+          "file": "warm_walnut_wood_albedo.jpg",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 57521,
+          "sha256": "acca1515e78252d5b30216d991b6054a2fba82036b23b24a003f2740a6973f2b"
+        },
+        "metallic_roughness": {
+          "file": "warm_walnut_wood_mr.jpg",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 60376,
+          "sha256": "2e0ce00bc1a5ccea61a5437bec782c1c1c446757c430ba6781ab115ce56b19bb"
+        },
+        "normal": {
+          "file": "warm_walnut_wood_normal.jpg",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 76629,
+          "sha256": "fff509913ccde1f39a3351c8e7287b2e5a9b40fbd2cd8b3ae502e176fd24366d"
+        }
+      }
+    },
+    "aged_oak_wood": {
+      "description": "Warm toasted oak for wainscoting, easels, and bentwood",
+      "properties": {},
+      "textures": {
+        "albedo": {
+          "file": "aged_oak_wood_albedo.jpg",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 71282,
+          "sha256": "10d5ced8a5cc72f38dc78811c8abcf477660f5cdfaf9f961bb87216a859d6190"
+        },
+        "metallic_roughness": {
+          "file": "aged_oak_wood_mr.jpg",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 62305,
+          "sha256": "1887894b2b2bac0666ba5c83ae2705e502b4aa249c6a8bece59741acb4abc9c7"
+        },
+        "normal": {
+          "file": "aged_oak_wood_normal.jpg",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 81881,
+          "sha256": "c207527214a4aaf72257d15268ccfb93b141498c4803ee1e35646a765e352534"
+        }
+      }
+    },
+    "brushed_brass": {
+      "description": "Satin-polished warm brass for espresso trim, barstools, and lamps",
+      "properties": {},
+      "textures": {
+        "albedo": {
+          "file": "brushed_brass_albedo.jpg",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 36723,
+          "sha256": "ce919f29e18de3c438d03aae6258188211a8122a974520b4653e710a8967121d"
+        },
+        "metallic_roughness": {
+          "file": "brushed_brass_mr.jpg",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 17690,
+          "sha256": "080d54963933051ed9fa0ea6539e56e6ac2f6df921f1f136c9b86c4ed4aa7439"
+        },
+        "normal": {
+          "file": "brushed_brass_normal.jpg",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 61922,
+          "sha256": "a079c7501fbc7c0543564823c6e90e10c7911d92bec993bba81ddb6ccd1a93ea"
+        }
+      }
+    },
+    "dark_espresso_iron": {
+      "description": "Oil-rubbed dark iron for bistro bases, mullions, and hardware",
+      "properties": {},
+      "textures": {
+        "albedo": {
+          "file": "dark_espresso_iron_albedo.jpg",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 14969,
+          "sha256": "c47bddd08f2cfddfd53f7e4781c0416351124fab4f456cf982e45581897f071a"
+        },
+        "metallic_roughness": {
+          "file": "dark_espresso_iron_mr.jpg",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 17821,
+          "sha256": "b8640c8961d255bc0e3d28630f1e3967e70c34597df43ea4328de25a49bd59cd"
+        },
+        "normal": {
+          "file": "dark_espresso_iron_normal.jpg",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 21130,
+          "sha256": "59f50c98df5097d64c20f60520a555996dd958ba9484d5424dfcbd4834663c1c"
+        }
+      }
+    },
+    "matte_cream_ceramic": {
+      "description": "Warm stoneware cream ceramic for cups, saucers, and counter tiles",
+      "properties": {
+        "clearcoat": 0.35,
+        "clearcoat_roughness": 0.14
+      },
+      "textures": {
+        "albedo": {
+          "file": "matte_cream_ceramic_albedo.jpg",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 23400,
+          "sha256": "f0f569c1bbaa07fa3467b402d34548e15ed8927084f8deecda42e0df8e5cff4b"
+        },
+        "metallic_roughness": {
+          "file": "matte_cream_ceramic_mr.jpg",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 42428,
+          "sha256": "2a28b4d56954b7e9f32ca84a2d1d3ead193f3938ce8c8a9a628d2f11da6a86e1"
+        },
+        "normal": {
+          "file": "matte_cream_ceramic_normal.jpg",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 63247,
+          "sha256": "000afb69efbed8b2ce5c6570c9f6b5e5ead8b77a752d0e0289b62f30983e8741"
+        }
+      }
+    },
+    "terracotta_clay": {
+      "description": "Sun-baked terracotta clay for planters and accent stoneware",
+      "properties": {},
+      "textures": {
+        "albedo": {
+          "file": "terracotta_clay_albedo.jpg",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 25683,
+          "sha256": "8bcf7f323a174a4f78e54bcca25be02ca8478923a5ee351496e949bfd5340c23"
+        },
+        "metallic_roughness": {
+          "file": "terracotta_clay_mr.jpg",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 51634,
+          "sha256": "2001080fa2a331973686c3782e2be268d00a020c92aaf9c33644d666426fb293"
+        },
+        "normal": {
+          "file": "terracotta_clay_normal.jpg",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 62775,
+          "sha256": "90a5b1ce1e6312eb6ea5482d7c81fc75784018723915ce90dbf0d50d2457e1e1"
+        }
+      }
+    },
+    "sage_glazed_ceramic": {
+      "description": "Muted sage-green glazed ceramic for mugs, planters, and accents",
+      "properties": {
+        "clearcoat": 0.45,
+        "clearcoat_roughness": 0.12
+      },
+      "textures": {
+        "albedo": {
+          "file": "sage_glazed_ceramic_albedo.jpg",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 26798,
+          "sha256": "ff1db28c113559c38661d920e0c5c0efe393d412952092b48f1304882f832951"
+        },
+        "metallic_roughness": {
+          "file": "sage_glazed_ceramic_mr.jpg",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 41766,
+          "sha256": "8130988862fab7bae5a7565d1c0f52ae9b7c2117c76a972bbc74c03d7b6843a5"
+        },
+        "normal": {
+          "file": "sage_glazed_ceramic_normal.jpg",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 62836,
+          "sha256": "58ac18bf022d74eb351fd3973fc9dfbfa8b35590f5e6461ea8bf954eef25ed91"
+        }
+      }
+    },
+    "espresso_leather": {
+      "description": "Cognac tufted leather upholstery for cafe booth benches and stools",
+      "properties": {},
+      "textures": {
+        "albedo": {
+          "file": "espresso_leather_albedo.jpg",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 24007,
+          "sha256": "3018daaa30847e504a4e2e919908b13c00b3676e9130af249850b8db194cb5ae"
+        },
+        "metallic_roughness": {
+          "file": "espresso_leather_mr.jpg",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 31534,
+          "sha256": "94c5c9b072e036b7f51127bef7ba3425593f497876abc08533fe0fe6c69dc2fa"
+        },
+        "normal": {
+          "file": "espresso_leather_normal.jpg",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 75717,
+          "sha256": "d959adcb4601c284ba333ae4bd1d790e695276d00a1c1511a64e807c8f0bdc06"
+        }
+      }
+    },
+    "woven_linen": {
+      "description": "Warm oatmeal woven linen for napkins, cushions, and fabric shades",
+      "properties": {},
+      "textures": {
+        "albedo": {
+          "file": "woven_linen_albedo.jpg",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 125150,
+          "sha256": "5536b480a4c354c899a0dc9cdcd8aefce0148be8c5e9e00a45cfae7e8f2f3d48"
+        },
+        "metallic_roughness": {
+          "file": "woven_linen_mr.jpg",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 106473,
+          "sha256": "3e30929de62ebf1a0a2251045ae4f54d0d7dc5599d504e51a7d20a479ad47602"
+        },
+        "normal": {
+          "file": "woven_linen_normal.jpg",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 389683,
+          "sha256": "9e616d074db88ac8a66a5fd9fd5b524dbaf1a22f6492ffcbc54d93a169642534"
+        }
+      }
+    },
+    "burlap_jute": {
+      "description": "Coarse woven coffee-bean burlap sack fabric",
+      "properties": {},
+      "textures": {
+        "albedo": {
+          "file": "burlap_jute_albedo.jpg",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 59291,
+          "sha256": "118b2bc8b05a216ecc845af472f58a8054bfd77e240d030d791f2059763141a4"
+        },
+        "metallic_roughness": {
+          "file": "burlap_jute_mr.jpg",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 21544,
+          "sha256": "095c0ea6bb0bf7d4f61a1fb7a70cbfaffd66028286ce70bde731a6ec5834f81d"
+        },
+        "normal": {
+          "file": "burlap_jute_normal.jpg",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 349993,
+          "sha256": "c1cf6c2f5f17ecd88e804ccbd8e2b38f9672cbf1cd45496f0e8bad7f291082bc"
+        }
+      }
+    },
+    "chalkboard_slate": {
+      "description": "Matte charcoal chalkboard slate with light chalk dust",
+      "properties": {},
+      "textures": {
+        "albedo": {
+          "file": "chalkboard_slate_albedo.jpg",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 11859,
+          "sha256": "43d84dff7e508f9062cf5b9086592abc77689c3d1ed9bb793a088290d3622675"
+        },
+        "metallic_roughness": {
+          "file": "chalkboard_slate_mr.jpg",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 18140,
+          "sha256": "97ff328cadb66cab2ce6bbb79f493b83550dca614890fce0d4342f037bd502fd"
+        },
+        "normal": {
+          "file": "chalkboard_slate_normal.jpg",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 12445,
+          "sha256": "0bfb7d88481e4e3d4089ff4608e1a8284a3be7e34b3273657a564f36aa268e71"
+        }
+      }
+    },
+    "clear_cafe_glass": {
+      "description": "Clear reflective display glass for pastry cases, carafes, and globes",
+      "properties": {
+        "clearcoat": 0.85,
+        "clearcoat_roughness": 0.04,
+        "alpha": 0.16
+      },
+      "textures": {
+        "albedo": {
+          "file": "clear_cafe_glass_albedo.jpg",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 14062,
+          "sha256": "47690f0a401441225e222159835d787d265f1bdb8c20482ee1802c1ad173b0f9"
+        },
+        "metallic_roughness": {
+          "file": "clear_cafe_glass_mr.jpg",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 9122,
+          "sha256": "b64a39eafa50ff2e1fc3d0428e33b634d658db359972e9760dff0dbed51fd370"
+        },
+        "normal": {
+          "file": "clear_cafe_glass_normal.jpg",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 7195,
+          "sha256": "9fb7df80b6ec9f7e50cfcd3df4a183628cd9e7cd8894ff1d24877216b87a30b7"
+        }
+      }
+    },
+    "botanical_foliage": {
+      "description": "Rich indoor cafe botanical foliage for monstera and pothos leaves",
+      "properties": {},
+      "textures": {
+        "albedo": {
+          "file": "botanical_foliage_albedo.jpg",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 28455,
+          "sha256": "4cc823f7e6686e373ddb450d50124280990cd81eb22647cc860319da812bda3b"
+        },
+        "metallic_roughness": {
+          "file": "botanical_foliage_mr.jpg",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 27694,
+          "sha256": "52d214d3f4db6bd1e2034035fe3da44ddfaa5e60b2d987eae21bb027b7309611"
+        },
+        "normal": {
+          "file": "botanical_foliage_normal.jpg",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 25614,
+          "sha256": "0e4e21259aa556b7662b290ffd5822cb4af384f020ee521669ce69143119349d"
+        }
+      }
+    },
+    "warm_amber_glow": {
+      "description": "Warm tungsten filament and illuminated cafe sign glow",
+      "properties": {
+        "emissive_color": [
+          1.0,
+          0.74,
+          0.34
+        ],
+        "emissive_strength": 3.2
+      },
+      "textures": {
+        "albedo": {
+          "file": "warm_amber_glow_albedo.jpg",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 16806,
+          "sha256": "0a3d81746894f3eb1a80b259225df66fa92249c2b0e04785edcc8fc22ae84ab1"
+        },
+        "metallic_roughness": {
+          "file": "warm_amber_glow_mr.jpg",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 11429,
+          "sha256": "d9335a2d5184e5d4037fab0737ed48a29efd5a35edc05a90a495162f2358d94b"
+        },
+        "normal": {
+          "file": "warm_amber_glow_normal.jpg",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 7162,
+          "sha256": "df527206482c54dd3e345e5309b0e6d95949d017e4a3fef64fee99ff85ebbdcc"
+        }
+      }
+    },
+    "baked_pastry_crust": {
+      "description": "Golden-brown flaky croissant, muffin, and latte crema tone",
+      "properties": {},
+      "textures": {
+        "albedo": {
+          "file": "baked_pastry_crust_albedo.jpg",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 22930,
+          "sha256": "69bf2e611452cb265b62c7e76e87448999d3e4c3353bf84e35f82059c12d3d76"
+        },
+        "metallic_roughness": {
+          "file": "baked_pastry_crust_mr.jpg",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 17078,
+          "sha256": "afa560e0ba765c5e1249478d597099f39ffd7035a5180bc4148f69174fe33a85"
+        },
+        "normal": {
+          "file": "baked_pastry_crust_normal.jpg",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 17075,
+          "sha256": "eb576330fd8722a183b25077c5272d99e9cd749bd4b07e4a1a78f2a6caee50e8"
+        }
+      }
+    },
+    "marble_countertop": {
+      "description": "Honed cream Carrara marble with warm veining for counters and tables",
+      "properties": {
+        "clearcoat": 0.3,
+        "clearcoat_roughness": 0.12
+      },
+      "textures": {
+        "albedo": {
+          "file": "marble_countertop_albedo.jpg",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 43961,
+          "sha256": "a18a5e11679237a20027ab8082b433e1107aac50c576f408212e7452f6921999"
+        },
+        "metallic_roughness": {
+          "file": "marble_countertop_mr.jpg",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 24618,
+          "sha256": "cdf4d1858e46e250c0b06343461588bd8d278d5451d6a8e07cb07ba5d8ce5e66"
+        },
+        "normal": {
+          "file": "marble_countertop_normal.jpg",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 22124,
+          "sha256": "f459caf1b81b39b851cbeedf44111a3faea579ac46fef9a2c4d250c3489a9cbc"
+        }
+      }
+    },
+    "awning_stripe_canvas": {
+      "description": "Forest-green and cream striped woven cafe storefront awning canvas",
+      "properties": {},
+      "textures": {
+        "albedo": {
+          "file": "awning_stripe_canvas_albedo.jpg",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 108349,
+          "sha256": "2200137afd768bbeb9218d50a91deabb4aad5d8cc096499e1120bc629210c97c"
+        },
+        "metallic_roughness": {
+          "file": "awning_stripe_canvas_mr.jpg",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 78830,
+          "sha256": "3d739c80148fa870ac6b40d073e396fded29acaec60a009dde951b5d1d2943fd"
+        },
+        "normal": {
+          "file": "awning_stripe_canvas_normal.jpg",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 389714,
+          "sha256": "55dea581cd586306e37c4748e7357b42274b4df23bd65680a3e97a243c298573"
+        }
+      }
+    }
+  },
+  "allowed_sha256": {
+    "acca1515e78252d5b30216d991b6054a2fba82036b23b24a003f2740a6973f2b": "warm_walnut_wood:albedo",
+    "2e0ce00bc1a5ccea61a5437bec782c1c1c446757c430ba6781ab115ce56b19bb": "warm_walnut_wood:metallic_roughness",
+    "fff509913ccde1f39a3351c8e7287b2e5a9b40fbd2cd8b3ae502e176fd24366d": "warm_walnut_wood:normal",
+    "10d5ced8a5cc72f38dc78811c8abcf477660f5cdfaf9f961bb87216a859d6190": "aged_oak_wood:albedo",
+    "1887894b2b2bac0666ba5c83ae2705e502b4aa249c6a8bece59741acb4abc9c7": "aged_oak_wood:metallic_roughness",
+    "c207527214a4aaf72257d15268ccfb93b141498c4803ee1e35646a765e352534": "aged_oak_wood:normal",
+    "ce919f29e18de3c438d03aae6258188211a8122a974520b4653e710a8967121d": "brushed_brass:albedo",
+    "080d54963933051ed9fa0ea6539e56e6ac2f6df921f1f136c9b86c4ed4aa7439": "brushed_brass:metallic_roughness",
+    "a079c7501fbc7c0543564823c6e90e10c7911d92bec993bba81ddb6ccd1a93ea": "brushed_brass:normal",
+    "c47bddd08f2cfddfd53f7e4781c0416351124fab4f456cf982e45581897f071a": "dark_espresso_iron:albedo",
+    "b8640c8961d255bc0e3d28630f1e3967e70c34597df43ea4328de25a49bd59cd": "dark_espresso_iron:metallic_roughness",
+    "59f50c98df5097d64c20f60520a555996dd958ba9484d5424dfcbd4834663c1c": "dark_espresso_iron:normal",
+    "f0f569c1bbaa07fa3467b402d34548e15ed8927084f8deecda42e0df8e5cff4b": "matte_cream_ceramic:albedo",
+    "2a28b4d56954b7e9f32ca84a2d1d3ead193f3938ce8c8a9a628d2f11da6a86e1": "matte_cream_ceramic:metallic_roughness",
+    "000afb69efbed8b2ce5c6570c9f6b5e5ead8b77a752d0e0289b62f30983e8741": "matte_cream_ceramic:normal",
+    "8bcf7f323a174a4f78e54bcca25be02ca8478923a5ee351496e949bfd5340c23": "terracotta_clay:albedo",
+    "2001080fa2a331973686c3782e2be268d00a020c92aaf9c33644d666426fb293": "terracotta_clay:metallic_roughness",
+    "90a5b1ce1e6312eb6ea5482d7c81fc75784018723915ce90dbf0d50d2457e1e1": "terracotta_clay:normal",
+    "ff1db28c113559c38661d920e0c5c0efe393d412952092b48f1304882f832951": "sage_glazed_ceramic:albedo",
+    "8130988862fab7bae5a7565d1c0f52ae9b7c2117c76a972bbc74c03d7b6843a5": "sage_glazed_ceramic:metallic_roughness",
+    "58ac18bf022d74eb351fd3973fc9dfbfa8b35590f5e6461ea8bf954eef25ed91": "sage_glazed_ceramic:normal",
+    "3018daaa30847e504a4e2e919908b13c00b3676e9130af249850b8db194cb5ae": "espresso_leather:albedo",
+    "94c5c9b072e036b7f51127bef7ba3425593f497876abc08533fe0fe6c69dc2fa": "espresso_leather:metallic_roughness",
+    "d959adcb4601c284ba333ae4bd1d790e695276d00a1c1511a64e807c8f0bdc06": "espresso_leather:normal",
+    "5536b480a4c354c899a0dc9cdcd8aefce0148be8c5e9e00a45cfae7e8f2f3d48": "woven_linen:albedo",
+    "3e30929de62ebf1a0a2251045ae4f54d0d7dc5599d504e51a7d20a479ad47602": "woven_linen:metallic_roughness",
+    "9e616d074db88ac8a66a5fd9fd5b524dbaf1a22f6492ffcbc54d93a169642534": "woven_linen:normal",
+    "118b2bc8b05a216ecc845af472f58a8054bfd77e240d030d791f2059763141a4": "burlap_jute:albedo",
+    "095c0ea6bb0bf7d4f61a1fb7a70cbfaffd66028286ce70bde731a6ec5834f81d": "burlap_jute:metallic_roughness",
+    "c1cf6c2f5f17ecd88e804ccbd8e2b38f9672cbf1cd45496f0e8bad7f291082bc": "burlap_jute:normal",
+    "43d84dff7e508f9062cf5b9086592abc77689c3d1ed9bb793a088290d3622675": "chalkboard_slate:albedo",
+    "97ff328cadb66cab2ce6bbb79f493b83550dca614890fce0d4342f037bd502fd": "chalkboard_slate:metallic_roughness",
+    "0bfb7d88481e4e3d4089ff4608e1a8284a3be7e34b3273657a564f36aa268e71": "chalkboard_slate:normal",
+    "47690f0a401441225e222159835d787d265f1bdb8c20482ee1802c1ad173b0f9": "clear_cafe_glass:albedo",
+    "b64a39eafa50ff2e1fc3d0428e33b634d658db359972e9760dff0dbed51fd370": "clear_cafe_glass:metallic_roughness",
+    "9fb7df80b6ec9f7e50cfcd3df4a183628cd9e7cd8894ff1d24877216b87a30b7": "clear_cafe_glass:normal",
+    "4cc823f7e6686e373ddb450d50124280990cd81eb22647cc860319da812bda3b": "botanical_foliage:albedo",
+    "52d214d3f4db6bd1e2034035fe3da44ddfaa5e60b2d987eae21bb027b7309611": "botanical_foliage:metallic_roughness",
+    "0e4e21259aa556b7662b290ffd5822cb4af384f020ee521669ce69143119349d": "botanical_foliage:normal",
+    "0a3d81746894f3eb1a80b259225df66fa92249c2b0e04785edcc8fc22ae84ab1": "warm_amber_glow:albedo",
+    "d9335a2d5184e5d4037fab0737ed48a29efd5a35edc05a90a495162f2358d94b": "warm_amber_glow:metallic_roughness",
+    "df527206482c54dd3e345e5309b0e6d95949d017e4a3fef64fee99ff85ebbdcc": "warm_amber_glow:normal",
+    "69bf2e611452cb265b62c7e76e87448999d3e4c3353bf84e35f82059c12d3d76": "baked_pastry_crust:albedo",
+    "afa560e0ba765c5e1249478d597099f39ffd7035a5180bc4148f69174fe33a85": "baked_pastry_crust:metallic_roughness",
+    "eb576330fd8722a183b25077c5272d99e9cd749bd4b07e4a1a78f2a6caee50e8": "baked_pastry_crust:normal",
+    "a18a5e11679237a20027ab8082b433e1107aac50c576f408212e7452f6921999": "marble_countertop:albedo",
+    "cdf4d1858e46e250c0b06343461588bd8d278d5451d6a8e07cb07ba5d8ce5e66": "marble_countertop:metallic_roughness",
+    "f459caf1b81b39b851cbeedf44111a3faea579ac46fef9a2c4d250c3489a9cbc": "marble_countertop:normal",
+    "2200137afd768bbeb9218d50a91deabb4aad5d8cc096499e1120bc629210c97c": "awning_stripe_canvas:albedo",
+    "3d739c80148fa870ac6b40d073e396fded29acaec60a009dde951b5d1d2943fd": "awning_stripe_canvas:metallic_roughness",
+    "55dea581cd586306e37c4748e7357b42274b4df23bd65680a3e97a243c298573": "awning_stripe_canvas:normal"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "id": "c005",
+  "title": "Chalkboard Menu Easel",
+  "brief": "Hinged toasted-oak A-frame cafe menu easel with slate chalkboard panel, chalk ledge, wooden eraser, and brass stay chains.",
+  "slot_path": "parts/c005",
+  "licence": "CC0-1.0",
+  "handle": "~cafe-kit-artisan"
+}
