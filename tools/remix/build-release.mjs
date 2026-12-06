@@ -265,7 +265,7 @@ export async function buildRelease({
       index,
       siteDir: stage,
       commit,
-      served: ['gltf', 'glb'],
+      served: usdz ? ['gltf', 'glb', 'usdz'] : ['gltf', 'glb'],
       releaseRoot: `${name}/`,
       creditsPath,
     });
