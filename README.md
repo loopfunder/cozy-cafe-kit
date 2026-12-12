@@ -8,6 +8,8 @@ A cohesive 30-piece public-domain (`CC0-1.0`) 3D cozy cafe prop kit built determ
 
 [**Furnishing the café**](docs/CRAFT.md) compares three props and shows what to check when making a new one.
 
+[**Before the doors open**](docs/SCENE.md) · 30 models in one scene, with maker credits and original files.
+
 ## What Is Included
 
 ### 30 Cohesive Cafe Props (`c001`–`c030`)
