@@ -23,7 +23,17 @@ def link_mesh(
 ):
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     mesh = bpy.data.meshes.new(name)
-    bm.to_mesh(mesh)
+    # Blender can emit beveled caps in different face and corner orders.
+    # Use a canonical loop start without reversing the winding. The kit
+    # assigns UVs, shading and material to this geometry below.
+    verts = sorted(bm.verts, key=lambda v: tuple(v.co))
+    indices = {vert: i for i, vert in enumerate(verts)}
+    faces = []
+    for face in bm.faces:
+        ring = [indices[v] for v in face.verts]
+        start = ring.index(min(ring))
+        faces.append(ring[start:] + ring[:start])
+    mesh.from_pydata([v.co[:] for v in verts], [], sorted(faces))
     bm.free()
 
     if smooth:
@@ -65,7 +75,10 @@ def add_box(bm, center, size, rot_euler=None, rot_mat=None, bevel=0.005, bevel_s
         b = min(bevel, max_b)
         if b > 1e-5:
             verts = res["verts"]
-            edges = list({e for v in verts for e in v.link_edges})
+            # BMesh hashes use addresses. Bevel in mesh order so fresh
+            # Blender processes produce the same triangles and normals.
+            bm.edges.index_update()
+            edges = sorted({e for v in verts for e in v.link_edges}, key=lambda e: e.index)
             bmesh.ops.bevel(bm, geom=edges, offset=b, segments=bevel_segs, affect="EDGES", clamp_overlap=True)
 
 
@@ -99,10 +112,11 @@ def add_cyl(bm, p0, p1, r0, r1=None, segs=32, cap=True, bevel_caps=0.0):
         b = min(bevel_caps, min(r0, r1) * 0.35, length * 0.25)
         if b > 1e-5:
             # Bevel only rim edges (those belonging to an n-gon cap face)
-            rim_edges = list({
+            bm.edges.index_update()
+            rim_edges = sorted({
                 e for v in verts for e in v.link_edges
                 if any(len(f.verts) > 4 for f in e.link_faces)
-            })
+            }, key=lambda e: e.index)
             if rim_edges:
                 bmesh.ops.bevel(bm, geom=rim_edges, offset=b, segments=2, affect="EDGES", clamp_overlap=True)
 

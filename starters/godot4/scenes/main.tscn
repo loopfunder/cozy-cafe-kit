@@ -4,8 +4,8 @@
 [ext_resource type="Script" path="res://scripts/free_cam.gd" id="2_cam"]
 
 [sub_resource type="ProceduralSkyMaterial" id="SkyMat_1"]
-sky_top_color = Color(0.16, 0.14, 0.18, 1)
-sky_horizon_color = Color(0.42, 0.29, 0.20, 1)
+sky_top_color = Color(0.39, 0.50, 0.57, 1)
+sky_horizon_color = Color(0.91, 0.76, 0.55, 1)
 ground_bottom_color = Color(0.10, 0.08, 0.07, 1)
 ground_horizon_color = Color(0.24, 0.18, 0.14, 1)
 
@@ -13,15 +13,22 @@ ground_horizon_color = Color(0.24, 0.18, 0.14, 1)
 sky_material = SubResource("SkyMat_1")
 
 [sub_resource type="Environment" id="Env_1"]
-background_mode = 2
+background_mode = 1
+background_color = Color(0.228, 0.294, 0.266, 1)
 sky = SubResource("Sky_1")
 ambient_light_source = 2
-ambient_light_color = Color(1, 0.90, 0.78, 1)
-ambient_light_energy = 0.45
-tonemap_mode = 2
-tonemap_exposure = 1.05
+ambient_light_color = Color(1, 0.94, 0.86, 1)
+ambient_light_energy = 0.33
+ambient_light_sky_contribution = 0.15
+reflected_light_source = 2
+tonemap_mode = 3
+tonemap_exposure = 0.84
+tonemap_white = 3.75
+ssao_enabled = true
+ssao_radius = 0.32
+ssao_intensity = 2.05
 glow_enabled = true
-glow_intensity = 0.35
+glow_intensity = 0.12
 
 [node name="CozyCafeScene" type="Node3D"]
 script = ExtResource("1_loader")
@@ -30,26 +37,36 @@ script = ExtResource("1_loader")
 environment = SubResource("Env_1")
 
 [node name="SunLight" type="DirectionalLight3D" parent="."]
-transform = Transform3D(0.766, -0.422, 0.484, 0, 0.754, 0.656, -0.642, -0.503, 0.578, -4.5, 4.2, 2.0)
+rotation_degrees = Vector3(-47.0, -32.0, 0.0)
 light_color = Color(1, 0.89, 0.74, 1)
-light_energy = 1.65
+light_energy = 0.78
+light_angular_distance = 2.25
 shadow_enabled = true
+shadow_bias = 0.035
+shadow_normal_bias = 0.8
+directional_shadow_blend_splits = true
+directional_shadow_max_distance = 40.0
 
 [node name="BarLampLight" type="OmniLight3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.65, 2.12, -0.45)
-light_color = Color(1, 0.78, 0.48, 1)
-light_energy = 2.2
-omni_range = 7.0
+position = Vector3(0.86, 1.96, -0.39)
+light_color = Color(1, 0.81, 0.56, 1)
+light_energy = 1.60
+omni_range = 3.65
+omni_attenuation = 1.8
 
 [node name="BoothLampLight" type="OmniLight3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.55, 2.05, -0.35)
-light_color = Color(1, 0.75, 0.45, 1)
-light_energy = 1.6
-omni_range = 6.0
+position = Vector3(-2.17, 1.92, -0.08)
+light_color = Color(1, 0.76, 0.48, 1)
+light_energy = 1.40
+omni_range = 3.50
+omni_attenuation = 1.8
 
 [node name="Camera3D" type="Camera3D" parent="."]
-transform = Transform3D(0.78, -0.24, 0.58, 0, 0.92, 0.38, -0.62, -0.30, 0.72, 3.85, 2.75, 4.45)
+transform = Transform3D(0.82253046, -0.20539607, 0.53033584, 0, 0.93250606, 0.36115432, -0.56872106, -0.29706043, 0.76701464, 6.192, 4.7648, 9)
+current = true
 fov = 42.0
+near = 0.05
+far = 80.0
 script = ExtResource("2_cam")
 
 [node name="PropsRoot" type="Node3D" parent="."]

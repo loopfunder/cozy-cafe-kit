@@ -3,49 +3,129 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Cozy Cafe Kit — Three.js 30-Prop Starter</title>
+  <meta name="theme-color" content="#102725">
+  <link rel="icon" href="data:,">
+  <title>Cozy Café Kit · Three.js Starter</title>
   <style>
     * { box-sizing: border-box; }
-    html, body { margin: 0; height: 100%; overflow: hidden; background: #16120f; color: #f4efe6; font-family: system-ui, -apple-system, sans-serif; }
-    #app { position: fixed; inset: 0; }
-    .hud {
-      position: fixed; top: 14px; left: 14px; z-index: 10;
-      background: rgba(24, 19, 15, 0.86); border: 1px solid rgba(217, 155, 67, 0.35);
-      border-radius: 12px; padding: 12px 14px; max-width: 310px; backdrop-filter: blur(8px);
+    :root { color-scheme: dark; --cream: #fff5df; --gold: #edc487; --ink: #102725; }
+    body { margin: 0; overflow: hidden; background: var(--ink); color: var(--cream); font: 14px/1.4 system-ui, sans-serif; }
+    #app, canvas { position: fixed; inset: 0; }
+    canvas { display: block; touch-action: none; cursor: grab; }
+    canvas:active { cursor: grabbing; }
+    .hud, #status, #missing {
+      position: fixed; z-index: 1; inset-inline: 0; margin: auto; width: max-content; max-width: calc(100% - 24px);
+      background: rgba(12, 33, 31, .95); border: 1px solid rgba(236, 201, 148, .36);
+      box-shadow: 0 8px 28px #081b1928; border-radius: 15px;
     }
-    .hud h1 { margin: 0 0 4px; font-size: 16px; color: #f7c97a; }
-    .hud p { margin: 0 0 8px; font-size: 12px; color: #cbc0b2; line-height: 1.45; }
-    .row { display: flex; gap: 6px; flex-wrap: wrap; }
+    .hud { top: 15px; padding: 10px; display: flex; align-items: center; gap: 26px; }
+    .brand { padding-left: 8px; }
+    h1 { margin: 0; font: 500 22px/1.1 Georgia, serif; letter-spacing: -.5px; }
+    .brand p { margin: 4px 0 0; color: #cad5ca; font-size: 12px; }
+    .row { display: flex; align-items: center; gap: 3px; }
     button {
-      background: #2b231d; color: #f4efe6; border: 1px solid #4a3c30; border-radius: 7px;
-      padding: 6px 10px; font-size: 12px; cursor: pointer; font-weight: 600;
+      display: inline-flex; justify-content: center; align-items: center; gap: 4px;
+      padding: 0 13px; min-height: 44px; font: 600 13px/1.15 system-ui, sans-serif;
+      border: 1px solid transparent; border-radius: 9px; color: var(--cream); background: transparent;
+      white-space: nowrap; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
     }
-    button:hover { border-color: #d99b43; }
-    button.active { background: #d99b43; color: #16120f; border-color: #d99b43; }
-    #status { margin-top: 8px; font-size: 11px; color: #b8aa99; font-family: ui-monospace, monospace; }
+    @media (hover: hover) { button:hover { background: #ffffff12; } }
+    button:focus-visible { outline: 2px solid var(--cream); outline-offset: 2px; }
+    button.active, button.primary { background: var(--gold); color: var(--ink); }
+    #btn-lights { margin-left: 8px; border-color: #edc48777; }
+    #btn-lights svg { width: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+    #status {
+      bottom: 15px; pointer-events: none; padding: 7px 15px; border-radius: 18px;
+      color: var(--cream); text-align: center; font-size: 12px; font-variant-numeric: tabular-nums;
+    }
+    #status.failure {
+      bottom: 50%; transform: translate(-50%, 50%); width: min(92vw, 385px);
+      left: 50%; right: auto; padding: 20px; font-size: 14px; line-height: 1.5;
+    }
+    #missing { top: 50%; transform: translateY(-50%); padding: 24px; width: min(415px, 94vw); }
+    #missing h2 { margin: 0; font: 500 23px Georgia, serif; }
+    #missing p { color: #dbe5db; }
+    code { color: var(--gold); }
+    #missing .row { flex-wrap: wrap; gap: 8px; }
+    [hidden] { display: none !important; }
+    @media (max-width: 800px) {
+      .hud { top: 10px; flex-direction: column; gap: 10px; padding: 10px; }
+      .brand { text-align: center; padding: 0; }
+      .brand p { font-size: 11px; }
+      button { padding: 0 10px; }
+    }
+    @media (max-width: 535px) {
+      .hud { width: 360px; }
+      .row { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+      button { padding: 0 4px; font-size: 12px; }
+      #btn-lights { margin: 0; }
+      #status { bottom: 12px; font-size: 11.5px; }
+    }
+    @media (max-width: 535px) and (max-height: 645px) {
+      .brand { display: none; }
+    }
+    @media (max-height: 530px) {
+      .hud { top: 6px; display: flex; width: max-content; padding: 4px; }
+      .hud .brand { display: none; }
+      .row { display: flex; width: auto; gap: 2px; }
+      button { min-height: 35px; font-size: 12px; padding: 0 9px; }
+      #status { bottom: 5px; font-size: 11px; padding: 5px 12px; }
+      #missing { top: 50%; max-height: 86vh; padding: 15px; overflow: auto; }
+    }
+    @media (max-height: 530px) and (max-width: 510px) {
+      .long { display: none; }
+      button { padding: 0 5px; font-size: 11px; }
+      #btn-lights { gap: 3px; }
+    }
+  .embedded .hud { top: 6px; padding: 4px; }
+    .embedded .brand { display: none; }
+    .embedded .row { display: flex; justify-content: space-evenly; }
+    .embedded #status:not(.failure) { font-size: 11px; padding: 4px 9px; bottom: 6px; }
+    @media (max-width: 510px) {
+      .embedded .long { display: none; }
+      .embedded button { padding: 0 5px; min-height: 35px; font-size: 11px; }
+      .embedded #btn-lights { gap: 2px; }
+    }
   </style>
-  <script type="importmap">
-  {
-    "imports": {
-      "three": "https://cdn.jsdelivr.net/npm/three@0.172.0/build/three.module.js",
-      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.172.0/examples/jsm/"
-    }
-  }
-  </script>
 </head>
 <body>
-  <div id="app"></div>
-  <div class="hud">
-    <h1>Cozy Cafe Kit — Three.js Starter</h1>
-    <p>All 30 CC0-1.0 cafe props loaded into one walkable corner cafe. Drag to orbit, scroll to zoom, or use WASD to stroll.</p>
-    <div class="row">
-      <button id="btn-hero" class="active">Hero View</button>
-      <button id="btn-bar">Espresso Bar</button>
-      <button id="btn-booth">Bistro Booth</button>
-      <button id="btn-lights">Evening Glow</button>
+  <main id="app" aria-label="Interactive 3D café"></main>
+  <header class="hud">
+    <div class="brand">
+      <h1>Cozy Café</h1>
+      <p id="hint">Drag to orbit · Scroll to zoom · Click a prop · WASD to move</p>
     </div>
-    <div id="status">Loading 30 props…</div>
-  </div>
-  <script type="module" src="./main.js"></script>
+    <div class="row" role="group" aria-label="Camera views and lighting">
+      <button id="btn-hero" class="active" aria-pressed="true" title="Return to the full café">Full café</button>
+      <button id="btn-bar" aria-pressed="false">Espresso <span class="long">Bar</span></button>
+      <button id="btn-booth" aria-pressed="false"><span class="long">Bistro </span>Booth</button>
+      <button id="btn-lights" aria-pressed="false" title="Switch between daylight and evening">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.8 12.8A7.5 7.5 0 0 1 7.2 3.2a7.5 7.5 0 1 0 9.6 9.6Z"/></svg>
+        Evening
+      </button>
+    </div>
+  </header>
+  <aside id="missing" aria-labelledby="missing-title" hidden>
+    <h2 id="missing-title">Add the café models</h2>
+    <p id="details"></p>
+    <p>For offline use, copy the kit’s <code>parts</code> folder beside <code>index.html</code>, then retry. Or fetch the models from Loopfunder using an internet connection.</p>
+    <div class="row">
+      <button id="btn-retry" class="primary">Retry local files</button>
+      <button id="btn-public">Load public props</button>
+    </div>
+  </aside>
+  <div id="status" role="status">Loading the café…</div>
+  <script type="module">
+    import('./main.js').catch((error) => {
+      document.querySelector('.hud').hidden = true;
+      const status = document.getElementById('status');
+      status.classList.add('failure');
+      status.textContent = 'The café could not start. Serve the local folder over HTTP and use a browser with WebGL 2 enabled.';
+      if (parent !== window && location.origin !== 'null' && new URLSearchParams(location.search).get('embed') === '1') {
+        parent.postMessage({ type: 'cozy-cafe-error' }, location.origin);
+      }
+      console.error(error);
+    });
+  </script>
 </body>
 </html>

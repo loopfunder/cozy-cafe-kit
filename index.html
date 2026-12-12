@@ -11,13 +11,13 @@
   <meta property="og:site_name" content="Loopfunder">
   <meta property="og:url" content="https://loopfunder.github.io/cozy-cafe-kit/">
   <meta property="og:title" content="Cozy Cafe Kit · 30-Piece Game-Jam Starter Kit">
-  <meta property="og:description" content="30 cohesive CC0-1.0 cozy cafe props (espresso bar, bistro seating, ceramics, lighting, plants, storefronts) with 1-click Three.js, Godot 4, and Unity starters.">
+  <meta property="og:description" content="30 cohesive CC0-1.0 cozy cafe props (espresso bar, bistro seating, ceramics, lighting, plants, storefronts) with Three.js, Godot 4, and Unity starters.">
   <meta property="og:image" content="https://loopfunder.github.io/cozy-cafe-kit/shots/world.jpg">
   <meta property="og:image:width" content="1600">
   <meta property="og:image:height" content="1000">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Cozy Cafe Kit · Loopfunder Help Build">
-  <meta name="twitter:description" content="30 cohesive CC0-1.0 cozy cafe props with 1-click Three.js, Godot 4, and Unity starter templates.">
+  <meta name="twitter:description" content="30 cohesive CC0-1.0 cozy cafe props with Three.js, Godot 4, and Unity starter templates.">
   <meta name="twitter:image" content="https://loopfunder.github.io/cozy-cafe-kit/shots/world.jpg">
   <style>
     :root {
@@ -62,6 +62,7 @@
       align-items: center;
       gap: 10px;
     }
+    .banner a { color: inherit; font-weight: 600; }
     .wrap { max-width: 1260px; margin: 0 auto; padding: 28px 20px 72px; }
     header {
       display: flex;
@@ -71,6 +72,7 @@
       gap: 16px;
       margin-bottom: 24px;
     }
+    header > div:first-child { flex: 1 1 485px; }
     .eyebrow {
       font-size: 12px;
       font-weight: 700;
@@ -79,10 +81,19 @@
       color: var(--gold);
       margin-bottom: 6px;
     }
-    h1 { margin: 0 0 8px; font-size: 34px; letter-spacing: -0.02em; line-height: 1.15; }
-    .sub { margin: 0; color: var(--muted); max-width: 740px; font-size: 15px; }
+    h1 { margin: 0 0 8px; font-size: clamp(34px,4.4vw,56px); letter-spacing: -0.045em; line-height: 1.15; }
+    .sub { margin: 0; color: var(--muted); max-width: 595px; font-size: 15px; }
     .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    html { scroll-padding-block-start: 16px; }
+    @media (max-width: 520px) {
+      .banner { padding: 9px 14px; font-size: 12px; }
+      .wrap { padding: 20px 14px 52px; }
+      .actions { gap: 8px; }
+      .actions .btn, .starter-links .btn { padding: 10px 12px; }
+      .actions .btn:last-child { background: none; border-color: transparent; padding-inline: 0; color: var(--gold); }
+    }
     .btn {
+      font-family: inherit;
       display: inline-flex;
       align-items: center;
       gap: 6px;
@@ -105,7 +116,7 @@
       gap: 18px;
       margin-bottom: 28px;
     }
-    @media (max-width: 920px) { .scene-pair { grid-template-columns: 1fr; } }
+    @media (max-width: 1090px) { .scene-pair { grid-template-columns: 1fr; } }
     .hero-frame {
       border: 1px solid var(--line);
       border-radius: 14px;
@@ -123,20 +134,37 @@
       cursor: zoom-in;
     }
     .live-stage { position: relative; aspect-ratio: 16 / 10; flex: 1 0 auto; background: #0f0c0a; }
-    .live-scene { position: absolute; inset: 0; }
-    @media (max-width: 600px) { .live-stage { aspect-ratio: 4 / 3; min-height: 260px; } }
+    .live-scene, .live-scene iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .live-stage { min-height: 316px; }
+    .hero-frame .hero-cap { min-height: 64px; align-items: center; }
+    .live-tools, .live-result { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 14px; }
+    .live-result { min-width: 0; overflow-wrap: anywhere; }
+    .hero-frame:not(.live-frame) .hero-cap { align-items: center; }
+    .live-frame .hero-cap button { font: inherit; background: none; border: 0; color: var(--gold); padding: 4px 0; cursor: pointer; }
+    .live-frame .hero-cap button:hover { text-decoration: underline; }
+    .live-note { overflow-wrap: anywhere; }
+    .live-start p:first-child { max-width: 38ch; text-wrap: pretty; }
+    .live-start strong { display: block; margin-bottom: 6px; font-size: 20px; letter-spacing: -.02em; }
+    .live-scene:empty { background: center / cover url("./shots/espresso-evening.jpg"); }
+    .preview { display: block; position: relative; border: 0; border-radius: 0; padding: 0; width: 100%; background: #100d0b; color: inherit; cursor: zoom-in; }
+    :focus-visible { outline: 3px solid #ffcf86; outline-offset: 3px; }
+    .preview:focus-visible { outline-offset: -4px; }
+    .preview:focus-visible::after { content: ""; position: absolute; inset: 2px; pointer-events: none; border: 3px solid #ffcf86; border-radius: inherit; }
+    @media (max-width: 600px) { .live-stage { aspect-ratio: 4 / 3; min-height: 360px; } }
     .live-start {
       position: absolute;
       inset: 0;
       display: flex;
       flex-direction: column;
-      justify-content: center;
+      justify-content: flex-end;
       align-items: flex-start;
-      gap: 12px;
+      gap: 10px;
       padding: 20px 24px;
-      background: linear-gradient(180deg, rgba(30, 24, 20, 0.90), rgba(18, 14, 11, 0.96));
+      background: linear-gradient(0deg, rgba(17, 11, 8, 0.95), rgba(17, 11, 8, 0.68) 30%, transparent 78%), linear-gradient(90deg, rgba(17, 11, 8, 0.65), transparent 80%);
       font-size: 14px;
     }
+    .live-start p { text-shadow: 0 1px 5px #000; }
+    .live-start .live-note { color: #efdfcc; }
     .live-start[hidden] { display: none; }
     .live-start p { margin: 0; max-width: 46ch; }
     .live-note { font-size: 12px; color: var(--muted); }
@@ -181,6 +209,8 @@
     }
     @media (max-width: 860px) { .starters-grid { grid-template-columns: 1fr; } }
     .starter-card {
+      min-width: 0;
+      overflow: hidden;
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 14px;
@@ -189,6 +219,14 @@
       flex-direction: column;
       gap: 10px;
     }
+    .starter-card .preview { margin: -18px -20px 4px; width: calc(100% + 40px); }
+    .starter-card .preview img { width: 100%; height: auto; display: block; aspect-ratio: 16 / 9; }
+    .starter-card .preview::before {
+      content: "↗"; position: absolute; right: 10px; bottom: 10px;
+      padding: 1px 7px 3px; font-size: 18px; border-radius: 6px;
+      background: rgb(18 13 11 / 80%); color: var(--ink);
+    }
+    .starter-card .preview:hover::before { background: var(--gold); color: var(--bg); }
     .starter-tag {
       display: inline-block;
       align-self: flex-start;
@@ -243,6 +281,7 @@
       border: 1px solid rgba(111, 163, 123, 0.30);
     }
     .prop-body h3 { margin: 0; font-size: 16px; }
+    .prop-maker { color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
     .prop-meta { font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
     .prop-links {
       margin-top: auto;
@@ -279,7 +318,10 @@
     }
     .mat-box span { display: block; color: var(--muted); font-size: 11px; margin-top: 3px; font-family: var(--sans); }
 
+    body:has(.lightbox[open]) { overflow: hidden; }
     .lightbox {
+      width: 100%; max-width: none; height: 100%; max-height: none;
+      box-sizing: border-box; margin: 0; border: 0; color: var(--ink);
       position: fixed;
       inset: 0;
       background: rgba(8, 7, 6, 0.94);
@@ -291,8 +333,9 @@
       z-index: 9999;
       cursor: zoom-out;
     }
-    .lightbox.open { display: flex; }
-    .lightbox img { max-width: 95vw; max-height: 86vh; border-radius: 8px; }
+    .lightbox[open] { display: flex; padding: 64px 16px 20px; }
+    .lightbox::backdrop { background: #080706; }
+    .lightbox img { max-width: 100%; max-height: calc(100% - 54px); min-height: 0; object-fit: contain; border-radius: 8px; }
     .lightbox-cap { color: #ece4d8; font-size: 13px; margin-top: 12px; text-align: center; }
     .lightbox-close {
       position: fixed;
@@ -310,48 +353,52 @@
   </style>
 </head>
 <body>
-  <div class="banner">
-    <span><strong>30 / 30 COHESIVE PROPS BUILT</strong> — CC0-1.0 public domain assets, Blender 5.3.0 reproducible <code>build.py</code>, and 1-click engine starters.</span>
-    <span><a href="https://loopfunder.com/help-build/cozy-cafe-kit" style="color:#f7dba7;text-decoration:underline;">Project board on Loopfunder ↗</a></span>
-  </div>
+  <nav class="banner" aria-label="Project">
+    <a href="https://loopfunder.com/help-build/cozy-cafe-kit">Loopfunder · Project board ↗</a>
+    <a href="https://github.com/loopfunder/cozy-cafe-kit" target="_blank" rel="noopener">GitHub ↗</a>
+  </nav>
 
-  <div class="wrap">
+  <main class="wrap">
     <header>
       <div>
-        <div class="eyebrow">CC0-1.0 Assets · Apache-2.0 Code · 17-Material 1K PBR Library</div>
+        <div class="eyebrow">Blender 5.3 · 30 CC0 models</div>
         <h1>Cozy Cafe Kit</h1>
         <p class="sub">
-          A cohesive 30-piece game-jam starter kit built in Blender 5.3 — warm walnut woodwork, brushed brass, matte stoneware ceramics, tufted cognac leather, botanical greenery, and cafe storefronts — ready to drop straight into Three.js, Godot 4, or Unity.
+          Look for the brass dials on the espresso machine and the woven seats by the window. Take the furnished room or pick a single model for your own scene.
         </p>
       </div>
       <div class="actions">
-        <a class="btn btn-primary" href="https://github.com/loopfunder/cozy-cafe-kit/releases/latest">Download Full Kit Zip ↓</a>
-        <a class="btn" href="./catalog.json" target="_blank">catalog.json</a>
-        <a class="btn" href="./cafe-layout.json" target="_blank">cafe-layout.json</a>
-        <a class="btn" href="https://github.com/loopfunder/cozy-cafe-kit" target="_blank" rel="noopener">GitHub Repo ↗</a>
+        <a class="btn btn-primary" href="https://github.com/loopfunder/cozy-cafe-kit/releases/latest">Get the full kit ↓</a>
+        <button class="btn" id="tour-shortcut" type="button" aria-controls="live-scene">Explore in 3D</button>
+        <a class="btn" href="#starters">Engine starters</a>
       </div>
     </header>
 
     <section class="scene-pair" aria-label="Rendered still and live 3D cafe scene">
       <figure class="hero-frame">
-        <img src="./shots/world.jpg" alt="Assembled 30-piece Cozy Cafe Kit scene rendered in Cycles" data-caption="Assembled 30-Piece Cozy Cafe Scene (1600×1000 Cycles AgX) — all 30 props at real-world meter scale">
+        <button type="button" class="preview" aria-haspopup="dialog" aria-label="Enlarge the Cycles render">
+          <img src="./shots/world.jpg" alt="Assembled 30-piece Cozy Cafe Kit scene rendered in Cycles" data-caption="Assembled 30-Piece Cozy Cafe Scene (1600×1000 Cycles AgX) — all 30 props at real-world meter scale">
+        </button>
         <figcaption class="hero-cap">
-          <span><strong>Cycles render</strong> of the assembled 30-prop corner cafe. Click to zoom.</span>
-          <span>Real-world meters · grounded <code>y = 0</code> · 1K seamless PBR</span>
+          <span><strong>Blender</strong> · Cycles still · Select to enlarge</span>
+          <span><a href="./cafe-layout.json">Room layout</a> · <a href="./catalog.json">Model catalog</a></span>
         </figcaption>
       </figure>
       <figure class="hero-frame live-frame">
         <div class="live-stage">
           <div id="live-scene" class="live-scene"></div>
           <div class="live-start" id="live-start-panel">
-            <p>Inspect all 30 props assembled together in one live 3D cafe scene powered by the shared Loopfunder viewer. Drag to orbit, scroll to zoom, and tap any prop to inspect its maker and files.</p>
-            <button type="button" class="btn btn-primary" id="live-start">Load the live 3D cafe</button>
-            <p class="live-note" id="live-note">Streams the shared viewer and the 30 cafe GLB props from this repository.</p>
+            <p><strong>Behind the counter</strong>Switch on the lamps or pick a prop to find its maker and download the model.</p>
+            <button type="button" class="btn btn-primary" id="live-start">Open the room</button>
+            <p class="live-note" id="live-note" role="status">30 models · Requires WebGL 2</p>
           </div>
         </div>
         <figcaption class="hero-cap">
-          <span><strong>Live 3D scene</strong> powered by <code>hb-viewer/v1</code>.</span>
-          <span>Layout from <a href="./cafe-layout.json">cafe-layout.json</a></span>
+          <span class="live-result" id="live-result" role="status">Three.js · 48 placements</span>
+          <span class="live-tools">
+            <a href="./starters/threejs/index.html" target="_blank" rel="noopener">Open full room ↗</a>
+            <button type="button" id="live-stop" hidden>Close 3D</button>
+          </span>
         </figcaption>
       </figure>
     </section>
@@ -379,40 +426,49 @@
       </div>
     </div>
 
-    <h2>1-Click Game-Jam Starter Templates</h2>
-    <p class="sec-sub">Each starter loads all 30 Cozy Cafe props from <code>cafe-layout.json</code> into a playable, warmly lit corner cafe scene. Also bundled inside the full GitHub Release zip.</p>
+    <h2 id="starters">One room in three engines</h2>
+    <p class="sec-sub">Each image shows the opening view in that engine. Choose a template for its code and layout, or get the <a href="https://github.com/loopfunder/cozy-cafe-kit/releases/latest">full kit</a> for all 30 models and all three templates.</p>
     <section class="starters-grid" aria-label="Engine starter templates">
       <article class="starter-card">
-        <span class="starter-tag">Web · Three.js + Vite</span>
-        <h3>Three.js Walkable Cafe</h3>
-        <p>Zero-build import-map HTML + Vite starter with Orbit &amp; WASD stroll controls, click-to-inspect prop picker, soft shadows, and daytime/evening lighting toggle.</p>
+        <button type="button" class="preview" aria-haspopup="dialog" aria-label="Enlarge the Three.js scene">
+          <img src="./shots/starter-threejs.jpg" width="1536" height="864" loading="lazy" alt="The café in Three.js with camera and lighting controls" data-caption="Three.js · Browser view with local models and controls">
+        </button>
+        <span class="starter-tag">Web · Three.js</span>
+        <h3>Explore in the browser</h3>
+        <p>Walk from the counter to the booth, switch between day and evening, or pick a prop. The template includes Three.js so you can run it on a local server while offline.</p>
         <div class="starter-links">
-          <a class="btn btn-primary" href="./starters/cozy-cafe-threejs-starter.zip" download>Download Three.js Zip ↓</a>
-          <a class="btn" href="./starters/threejs/index.html" target="_blank">Launch Live Demo ↗</a>
+          <a class="btn btn-primary" href="./starters/cozy-cafe-threejs-starter.zip" download>Three.js ZIP ↓</a>
+          <a class="btn" href="./starters/threejs/index.html" target="_blank" rel="noopener">Open demo ↗</a>
         </div>
       </article>
       <article class="starter-card">
-        <span class="starter-tag">Godot 4.3+ · Forward Plus</span>
-        <h3>Godot 4 Starter Project</h3>
-        <p>Ready-to-import <code>project.godot</code> + <code>scenes/main.tscn</code> with GDScript loader, automatic trimesh colliders, warm cafe lighting, and WASD mouse-look camera.</p>
+        <button type="button" class="preview" aria-haspopup="dialog" aria-label="Enlarge the Godot scene">
+          <img src="./shots/starter-godot4.jpg" width="1536" height="864" loading="lazy" alt="Godot’s cutaway café with an arched window, checkered tiles and a striped awning" data-caption="Godot 4.8 · Forward+ · Opening camera">
+        </button>
+        <span class="starter-tag">Godot 4.3+ · Forward+</span>
+        <h3>Walk through the room</h3>
+        <p>Open the Godot project and press F5. Move the camera with WASD and look around with the mouse. The loader builds collision shapes for the props.</p>
         <div class="starter-links">
-          <a class="btn btn-primary" href="./starters/cozy-cafe-godot4-starter.zip" download>Download Godot 4 Zip ↓</a>
-          <a class="btn" href="./starters/godot4/README.md" target="_blank">Setup Guide</a>
+          <a class="btn btn-primary" href="./starters/cozy-cafe-godot4-starter.zip" download>Godot ZIP ↓</a>
+          <a class="btn" href="./starters/godot4/README.md" target="_blank" rel="noopener">Godot guide</a>
         </div>
       </article>
       <article class="starter-card">
-        <span class="starter-tag">Unity 2022.3 / 6 · URP</span>
-        <h3>Unity URP Starter</h3>
-        <p>Drop-in <code>CafeKitLoader.cs</code> + <code>CafeOrbitCamera.cs</code> for Unity URP and glTFast with automatic right-to-left coordinate conversion, MeshColliders, and warm lights.</p>
+        <button type="button" class="preview" aria-haspopup="dialog" aria-label="Enlarge the Unity scene">
+          <img src="./shots/starter-unity.jpg" width="1536" height="864" loading="lazy" alt="Unity’s corner café with pine walls, a lit window and three hanging fixtures" data-caption="Unity 2022.3 · Universal Render Pipeline · Opening camera in Play Mode">
+        </button>
+        <span class="starter-tag">Unity 2022.3 · URP</span>
+        <h3>Build a Unity scene</h3>
+        <p>Import the models with glTFast, then add the loader and orbit camera. The scripts place the furniture, fit the room to the screen and add three warm lights.</p>
         <div class="starter-links">
-          <a class="btn btn-primary" href="./starters/cozy-cafe-unity-starter.zip" download>Download Unity Zip ↓</a>
-          <a class="btn" href="./starters/unity/README.md" target="_blank">URP Guide</a>
+          <a class="btn btn-primary" href="./starters/cozy-cafe-unity-starter.zip" download>Unity ZIP ↓</a>
+          <a class="btn" href="./starters/unity/README.md" target="_blank" rel="noopener">Unity guide</a>
         </div>
       </article>
     </section>
 
     <h2>All 30 Cozy Cafe Props (<code>c001</code>–<code>c030</code>)</h2>
-    <p class="sec-sub">Every piece includes its reproducible Blender 5.3.0 <code>build.py</code>, embedded <code>part.gltf</code>, binary <code>part.glb</code>, Apple AR Quick Look <code>part.usdz</code>, and Cycles studio thumbnail.</p>
+    <p class="sec-sub">Select an image to inspect the details. Download a GLB or glTF, or open the Blender 5.3 build script. Apple previews appear where USDZ is available.</p>
     <div class="props-grid" id="props-grid"></div>
 
     <section class="panel">
@@ -427,19 +483,19 @@
         Drop any <code>parts/cXXX/part.glb</code> or <code>part.gltf</code> straight into Three.js, Godot 4, Unity, Unreal, or Blender (+Y up, real-world meters, grounded at <code>y = 0</code>), or re-run <code>parts/cXXX/build.py</code> in Blender 5.3.0.
       </p>
       <p style="margin:0; font-size:13px; color:var(--muted);">
-        Machine-readable catalog: <a href="./catalog.json">./catalog.json</a> ·
-        Reuse guide: <a href="./use.txt">./use.txt</a> ·
-        Project board: <a href="https://loopfunder.com/help-build/cozy-cafe-kit">loopfunder.com/help-build/cozy-cafe-kit</a> ·
-        Maker credit: <code>~cafe-kit-artisan</code>
+        Model catalog · <a href="./catalog.json">./catalog.json</a> ·
+        Reuse guide · <a href="./use.txt">./use.txt</a> ·
+        Project board · <a href="https://loopfunder.com/help-build/cozy-cafe-kit">loopfunder.com/help-build/cozy-cafe-kit</a> ·
+        Each model lists its maker above. The project code uses Apache-2.0. Three.js retains its <a href="./starters/threejs/vendor/THREE-LICENSE.txt">MIT licence</a>.
       </p>
     </section>
-  </div>
+  </main>
 
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Full-resolution preview">
+  <dialog class="lightbox" id="lightbox" aria-labelledby="lb-cap">
     <button class="lightbox-close" type="button" id="lb-close">Close (Esc)</button>
-    <img id="lb-img" src="" alt="">
+    <img id="lb-img" alt="">
     <div class="lightbox-cap" id="lb-cap"></div>
-  </div>
+  </dialog>
 
   <script type="module">
     const MATERIALS = [
@@ -482,14 +538,14 @@
       lbImg.src = img.getAttribute("data-full") || img.getAttribute("src");
       lbImg.alt = img.getAttribute("alt") || "";
       lbCap.textContent = img.getAttribute("data-caption") || "";
-      lb.classList.add("open");
+      lb.showModal();
     }
-    function closeLb() { lb.classList.remove("open"); lbImg.src = ""; }
-    document.getElementById("lb-close").addEventListener("click", closeLb);
-    lb.addEventListener("click", (e) => { if (e.target === lb) closeLb(); });
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && lb.classList.contains("open")) closeLb(); });
-    document.querySelectorAll("img[data-caption]").forEach((img) => {
-      img.addEventListener("click", (e) => { e.preventDefault(); openLb(img); });
+    document.getElementById("lb-close").addEventListener("click", () => lb.close());
+    lb.addEventListener("click", (e) => { if (e.target === lb) lb.close(); });
+    lb.addEventListener("close", () => lbImg.removeAttribute("src"));
+    document.addEventListener("click", (event) => {
+      const button = event.target.closest("button.preview");
+      if (button) openLb(button.querySelector("img"));
     });
 
     const matsGrid = document.getElementById("mats-grid");
@@ -499,12 +555,16 @@
       matsGrid.appendChild(box);
     }
 
+    const piecesById = new Map();
     async function renderPropCards() {
       const grid = document.getElementById("props-grid");
       const catalog = await fetch("./catalog.json").then((r) => r.json()).catch(() => null);
-      const pieces = Array.isArray(catalog?.pieces) ? catalog.pieces : [];
+      const pieces = Array.isArray(catalog?.pieces) ? catalog.pieces.filter(p => /^c0(?:0[1-9]|[12][0-9]|30)$/.test(p.id)) : [];
+      if (!pieces.length) grid.append(el("p", "sec-sub", "The prop list could not load. Reload this page or open the full kit to browse the models."));
       for (const p of pieces) {
+        piecesById.set(p.id, p);
         const card = el("article", "prop-card");
+        card.id = p.id;
         const thumbUrl = `./thumbs/${p.id}.jpg`;
         const img = el("img");
         img.src = thumbUrl;
@@ -514,16 +574,23 @@
         img.height = 576;
         img.alt = `${p.id} ${p.title} Cycles studio render`;
         const dims = Array.isArray(p.size_m) ? p.size_m.map((v) => `${Number(v).toFixed(2)}m`).join(" × ") : "";
-        img.setAttribute("data-caption", `${p.id.toUpperCase()} — ${p.title} · ${(p.triangles || 0).toLocaleString()} tris · ${dims}`);
-        img.addEventListener("click", () => openLb(img));
-        card.appendChild(img);
+        const count = p.triangles > 0 ? `${p.triangles.toLocaleString()} triangles` : "";
+        const facts = [count, dims].filter(Boolean).join(" · ");
+        img.dataset.caption = [`${p.id.toUpperCase()} · ${p.title}`, p.maker, facts].filter(Boolean).join(" · ");
+        const zoom = el("button", "preview");
+        zoom.type = "button";
+        zoom.setAttribute("aria-haspopup", "dialog");
+        zoom.setAttribute("aria-label", `Enlarge ${p.title}`);
+        zoom.append(img);
+        card.append(zoom);
 
         const body = el("div", "prop-body");
         const top = el("div", "prop-top");
         top.append(el("span", "prop-id", p.id.toUpperCase()), el("span", "pill", "CC0-1.0"));
         body.append(top, el("h3", "", p.title));
         const glbKb = p.files?.glb?.bytes ? `${(p.files.glb.bytes / 1024).toFixed(0)} KiB GLB` : "";
-        body.appendChild(el("div", "prop-meta", `${(p.triangles || 0).toLocaleString()} tris · ${dims}${glbKb ? ` · ${glbKb}` : ""}`));
+        if (p.maker) body.append(el("div", "prop-maker", p.maker));
+        body.append(el("div", "prop-meta", [facts, glbKb].filter(Boolean).join(" · ")));
 
         const links = el("div", "prop-links");
         links.append(
@@ -539,59 +606,85 @@
         grid.appendChild(card);
       }
     }
-    renderPropCards();
+    const catalogReady = renderPropCards();
 
-    // Interactive hb-viewer/v1 assembled 30-prop cafe scene
+    // Embed the starter on demand so the preview and download share all 48 placements.
     const startBtn = document.getElementById("live-start");
+    const stopBtn = document.getElementById("live-stop");
     const panel = document.getElementById("live-start-panel");
     const note = document.getElementById("live-note");
+    const result = document.getElementById("live-result");
     const stage = document.getElementById("live-scene");
+    let initialNote = note.textContent;
+    catalogReady.then(() => {
+      const sizes = [...piecesById.values()].map(p => p.files?.glb?.bytes);
+      if (sizes.length !== 30 || !sizes.every(n => Number.isFinite(n) && n > 0)) return;
+      initialNote = "30 models · " + (sizes.reduce((a, b) => a + b, 0) / 1e6).toFixed(1) + " MB · Requires WebGL 2";
+      if (!frame && !note.dataset.failed) note.textContent = initialNote;
+    });
+    const initialResult = result.textContent;
+    let frame = null;
+    let timeout;
 
-    async function startLiveScene() {
-      startBtn.disabled = true;
-      note.textContent = "Loading 30 cozy cafe props…";
-      try {
-        const [repoCatalog, layout] = await Promise.all([
-          fetch("./catalog.json").then((r) => { if (!r.ok) throw new Error(`catalog ${r.status}`); return r.json(); }),
-          fetch("./cafe-layout.json").then((r) => { if (!r.ok) throw new Error(`layout ${r.status}`); return r.json(); }),
-        ]);
-        const byId = new Map();
-        for (const p of layout.placements || []) {
-          byId.set(p.id, {
-            position: p.position,
-            rotationY: ((p.rotation_y_deg || 0) * Math.PI) / 180,
-            scale: 1,
-          });
-        }
-        const pieces = (repoCatalog.pieces || []).map((p) => ({
-          item_id: p.id,
-          title: p.title,
-          maker: p.maker,
-          size_m: p.size_m,
-          triangles: p.triangles,
-          files: p.files,
-          thumbnail_url: p.thumbnail?.url || `./thumbs/${p.id}.jpg`,
-        }));
-        const { mount } = await import("https://loopfunder.com/js/hb-viewer/v1/hb-viewer.js");
-        panel.hidden = true;
-        await mount(stage, {
-          catalog: { project: { slug: "cozy-cafe-kit", title: "Cozy Cafe Kit" }, pieces },
-          mode: "scene",
-          look: "day",
-          labels: true,
-          ground: { kind: "slate" },
-          placeholder: "footprint",
-          priority: ["c004", "c001", "c003", "c006", "c008", "c007", "c009", "c023"],
-          camera: { azimuth: 38, elevation: 24, distance: 6.4, target: [-0.25, 0.95, -0.55], fov: 42 },
-          place: (piece) => byId.get(piece.item_id) || { position: [0, 0, 0], rotationY: 0, scale: 1 },
-        });
-      } catch (err) {
-        startBtn.disabled = false;
-        panel.hidden = false;
-        note.textContent = "Could not load the live 3D scene right now. Use the Cycles render and prop cards below.";
-      }
+    function closeRoom(message = initialNote) {
+      clearTimeout(timeout);
+      const restoreFocus = document.activeElement === frame || document.activeElement === stopBtn;
+      frame?.remove();
+      frame = null;
+      result.textContent = initialResult;
+      panel.hidden = false;
+      startBtn.disabled = false;
+      stopBtn.hidden = true;
+      note.textContent = message;
+      if (message === initialNote) delete note.dataset.failed;
+      else note.dataset.failed = "true";
+      if (restoreFocus) startBtn.focus({ preventScroll: true });
     }
-    startBtn.addEventListener("click", startLiveScene);
+
+    startBtn.addEventListener("click", () => {
+      if (frame) return;
+      frame = document.createElement("iframe");
+      frame.title = "Cozy Café Kit in Three.js";
+      frame.src = "./starters/threejs/index.html?embed=1";
+      stage.replaceChildren(frame);
+      panel.hidden = true;
+      startBtn.disabled = true;
+      stopBtn.hidden = false;
+      result.textContent = "Loading the room…";
+      stopBtn.focus({ preventScroll: true });
+      timeout = setTimeout(() => closeRoom("The room took too long to load. Retry or browse the models below."), 90000);
+    });
+    document.getElementById("tour-shortcut").addEventListener("click", () => {
+      if (frame) frame.focus({ preventScroll: true });
+      else startBtn.click();
+      stage.scrollIntoView({ block: "center" });
+    });
+    stopBtn.addEventListener("click", () => closeRoom());
+    window.addEventListener("message", async event => {
+      const sender = frame;
+      if (!sender || event.source !== sender.contentWindow || event.origin !== location.origin) return;
+      const { type, id } = event.data || {};
+      if (type === "cozy-cafe-ready") {
+        clearTimeout(timeout);
+        result.textContent = "Pick a prop for its maker and files.";
+      } else if (type === "cozy-cafe-error") {
+        closeRoom("The café could not load. Retry or browse the models below.");
+      } else if (type === "cozy-cafe-select" && typeof id === "string" && /^c0(?:0[1-9]|[12]\d|30)$/.test(id)) {
+        await catalogReady;
+        if (frame !== sender) return;
+        const piece = piecesById.get(id);
+        if (!piece) {
+          result.textContent = "The catalog is unavailable. Try reloading this page.";
+          return;
+        }
+        result.replaceChildren(
+          link("#" + id, piece.title),
+          el("span", "", piece.maker || piece.id),
+          link(`./parts/${id}/part.glb`, "GLB ↓", { download: id + ".glb" }),
+          link(`./parts/${id}/part.gltf`, "glTF ↓", { download: id + ".gltf" }),
+        );
+      }
+    });
   </script>
 </body>
 </html>
