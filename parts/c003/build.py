@@ -11,9 +11,9 @@ def crescent(bm, origin, rotation, size=1.0, lamination=None):
     """Roll the triangular dough around a bent axis, showing the folded seams."""
     ox, oy, oz = origin
     cr, sr = math.cos(rotation), math.sin(rotation)
-    folds = [(.00, 1.03), (.13, 1.00), (.20, .97), (.235, .87), (.25, .97),
-             (.36, .965), (.46, .93), (.49, .83), (.53, .94), (.66, .935),
-             (.71, .80), (.74, .92), (.85, .91), (.90, .73), (.94, .84), (1, .45)]
+    folds = [(.00, 1.03), (.20, .97), (.235, .87), (.25, .97),
+             (.46, .93), (.49, .83), (.53, .94), (.66, .935),
+             (.71, .80), (.74, .92), (.90, .73), (.94, .84), (1, .45)]
 
     def section(t, puff, a):
         arc = t * 1.22
@@ -135,10 +135,43 @@ def build_part():
     for ix in (-0.28, -0.095, 0.095, 0.28):
         add_cyl(bm_pastry, (ix, 0.03, 0.265), (ix, 0.03, 0.315), 0.034, 0.042, segs=32)
         add_sphere(bm_pastry, (ix, 0.03, 0.320), 0.046, scale=(1.0, 1.0, 0.72), segs=32, rings=8)
-    # Top shelf: 3 artisanal cinnamon rolls / brioches
+    # Top shelf with three glazed buns. Flatten the crust outward from
+    # the crown by its profile distance for a continuous radial texture.
+    crust = {}
     for ix in (-0.22, 0.0, 0.22):
-        add_cyl(bm_pastry, (ix, 0.08, 0.4345), (ix, 0.08, 0.482), 0.048, 0.044, segs=32, bevel_caps=0.012)
-    link_mesh("c003_vitrine_pastries", bm_pastry, "baked_pastry_crust", uv_scale=3.0)
+        # Round the risen dough into a continuous shoulder under the glaze.
+        profile = [(.040, .4345), (.046, .437), (.049, .443), (.0475, .450), (.050, .458),
+                   (.049, .467), (.046, .474), (.041, .478), (.035, .4805),
+                   (.026, .4815), (.012, .482)]
+        rings = []
+        radial = [profile[-1][0]]
+        for j in range(len(profile) - 2, -1, -1):
+            radial.append(radial[-1] + math.dist(profile[j], profile[j + 1]))
+        for (r, z), flat_radius in zip(profile, reversed(radial)):
+            rim = []
+            for i in range(32):
+                a = math.tau * i / 32
+                radius = r * (1 + .018 * math.sin(3 * a + 9 * ix) + .010 * math.sin(7 * a))
+                rise = .00068 * math.sin(2 * a + 5 * ix) if .44 < z < .481 else 0
+                if .44 < z < .471:
+                    rise += .0025 * math.sin(a + ix * 11)
+                rim.append(bm_pastry.verts.new((ix + radius * math.cos(a),
+                                                 .08 + radius * math.sin(a), z + rise)))
+                key = tuple(rim[-1].co)
+                crust[key] = (3 * (ix + flat_radius * math.cos(a)), 3 * flat_radius * math.sin(a))
+            if rings:
+                base = rings[-1]
+                for i in range(32):
+                    bm_pastry.faces.new((base[i - 1], base[i], rim[i], rim[i - 1]))
+            rings.append(rim)
+        bm_pastry.faces.new(list(reversed(rings[0])))
+        bm_pastry.faces.new(rings[-1])
+    buns = link_mesh("c003_vitrine_pastries", bm_pastry, "baked_pastry_crust", uv_scale=3.0)
+    uv = buns.data.uv_layers.active.data
+    for loop in buns.data.loops:
+        key = tuple(buns.data.vertices[loop.vertex_index].co)
+        if key in crust:
+            uv[loop.index].uv = crust[key]
 
     # Cantilever standards carry both shelves. Door pulls bridge the offset
     # tracks, with enough clearance to wrap fingertips around the rods.
@@ -164,10 +197,10 @@ def build_part():
     icing = bmesh.new()
     for ix in (-.22, 0, .22):
         coil = []
-        for j in range(38):
-            a = j * .412 + ix * 5
-            r = .0037 + j * .000798
-            coil.append((ix + math.cos(a) * r, .08 + math.sin(a) * r, .482))
+        for j in range(49):
+            a = j * .321 + ix * 5
+            r = .0037 + j * .000632
+            coil.append((ix + math.cos(a) * r, .08 + math.sin(a) * r, .482 - .001 * (j / 48) ** 2))
         add_sweep_tube(icing, coil, .0032, segs=7)
     # Folded ivory cake liners and small shelf tickets.
     for x in (-.28, -.095, .095, .28):
