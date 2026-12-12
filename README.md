@@ -6,6 +6,8 @@ A cohesive 30-piece public-domain (`CC0-1.0`) 3D cozy cafe prop kit built determ
 - **Project board:** https://loopfunder.com/help-build/cozy-cafe-kit
 - **Machine-readable catalog:** https://loopfunder.github.io/cozy-cafe-kit/catalog.json
 
+[**Furnishing the café**](docs/CRAFT.md) compares three props and shows what to check when making a new one.
+
 ## What Is Included
 
 ### 30 Cohesive Cafe Props (`c001`–`c030`)
