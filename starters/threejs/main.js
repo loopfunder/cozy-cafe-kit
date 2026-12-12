@@ -1,89 +1,118 @@
-import * as THREE from 'three';
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-
-const LOCAL_ASSET_BASE = '../../parts';
-const LIVE_CDN_BASE = 'https://loopfunder.github.io/cozy-cafe-kit/parts';
+import * as THREE from './vendor/three.js';
+const { GLTFLoader, OrbitControls, RoomEnvironment } = THREE;
 
 const container = document.getElementById('app');
 const statusEl = document.getElementById('status');
+const hud = document.querySelector('.hud');
+const missing = document.getElementById('missing');
+const embedded = new URLSearchParams(location.search).get('embed') === '1';
+document.body.classList.toggle('embedded', embedded);
+if (matchMedia('(pointer: coarse)').matches) {
+  document.getElementById('hint').textContent = 'Drag to orbit · Pinch to zoom · Tap a prop';
+}
 
 const renderer = new THREE.WebGLRenderer({ antialias: true });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.05;
+renderer.toneMappingExposure = 1;
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFShadowMap;
+renderer.domElement.setAttribute('aria-label', 'Café with movable camera and selectable props');
+renderer.domElement.setAttribute('aria-describedby', 'hint');
 container.appendChild(renderer.domElement);
 
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x293734);
-scene.fog = new THREE.Fog(0x293734, 17, 48);
+scene.background = new THREE.Color(0x142925);
+scene.fog = new THREE.Fog(scene.background, 17, 48);
+const camera = new THREE.PerspectiveCamera(42, innerWidth / innerHeight, 0.035, 110);
 
-const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.05, 80);
-// Reflected highlights make the copper and brass legible even behind glass.
+// One static environment supplies soft highlights in the brass, glass and ceramics.
 const room = new RoomEnvironment();
 const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(room, 0.04, 0.1, 60, { size: 64 }).texture;
-scene.environmentIntensity = 0.32;
-room.dispose?.();
+room.dispose();
 pmrem.dispose();
 
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true;
-controls.dampingFactor = 0.07;
-function frameRoom() {
-  const distance = Math.max(1.04, 1.18 / camera.aspect);
-  controls.target.set(-0.1, 0.731, -0.1);
-  camera.position.set(6.05, 4.12, 8.75).multiplyScalar(distance).add(controls.target);
-  controls.update();
-}
-frameRoom();
-controls.maxPolarAngle = Math.PI * 0.495;
+controls.dampingFactor = 0.1;
+controls.minDistance = 0.2;
+controls.maxDistance = 65;
+controls.maxPolarAngle = Math.PI * 0.49;
+controls.zoomSpeed = 0.78;
 
-// Warm cafe lighting rig
-const hemi = new THREE.HemisphereLight(0xffead5, 0x6c5341, 1.05);
-scene.add(hemi);
-
-const sun = new THREE.DirectionalLight(0xffdeb6, 2.35);
-sun.position.set(-5.0, 3.15, 1.8);
+const sun = new THREE.DirectionalLight(0xffe2bb);
+sun.position.set(-5, 5.7, 3.4);
 sun.castShadow = true;
-const mapSize = window.innerWidth < 700 ? 1024 : 2048;
+const mapSize = innerWidth < 700 ? 1024 : 2048;
 sun.shadow.mapSize.set(mapSize, mapSize);
-sun.shadow.camera.near = 0.5;
-sun.shadow.camera.far = 20;
-sun.shadow.camera.left = -6;
-sun.shadow.camera.right = 6;
-sun.shadow.camera.top = 6;
-sun.shadow.camera.bottom = -6;
-sun.shadow.bias = -0.0005;
-scene.add(sun);
+Object.assign(sun.shadow.camera, { near: 0.5, far: 20, left: -6, right: 6, top: 6, bottom: -6 });
+sun.shadow.camera.updateProjectionMatrix();
+sun.shadow.bias = -0.00013;
+sun.shadow.normalBias = 0.002;
+sun.shadow.radius = 5;
+const hemi = new THREE.HemisphereLight(0xffefda, 0x735a49);
+scene.add(hemi, sun);
 
-const skyPane = new THREE.MeshBasicMaterial({ color: 0xffdfa6, toneMapped: false });
-const barLight = new THREE.PointLight(0xffc98a, 4.5, 6.0, 1.8);
-barLight.position.set(0.69, 2.14, 0.20);
-scene.add(barLight);
+// A luminous gradient in the existing door and window panes.
+const sky = document.createElement('canvas');
+sky.width = 4;
+sky.height = 128;
+const skyMap = new THREE.CanvasTexture(sky);
+skyMap.colorSpace = THREE.SRGBColorSpace;
+const skyPane = new THREE.MeshBasicMaterial({ map: skyMap, toneMapped: false });
+function lamp(x, y, z, color, reach) {
+  const light = new THREE.PointLight(color, 1, reach, 1.8);
+  light.position.set(x, y, z);
+  scene.add(light);
+  return light;
+}
+const barLight = lamp(0.265, 2.06, -0.432, 0xffbe78, 4.5);
+const caseLight = lamp(1.433, 2.06, -0.432, 0xffbe78, 4.5);
+const boothLight = lamp(-1.47, 2.02, -0.54, 0xffc384, 4.5);
+const sconce = lamp(-0.417, 2.01, -2.29, 0xffaf5b, 1.6);
+const windowLight = lamp(-2.87, 1.9, 0.15, 0xffe4bc, 5.8);
 
-const boothLight = new THREE.PointLight(0xffbc74, 2.25, 5.0, 1.8);
-boothLight.position.set(-1.55, 2.05, -0.35);
-scene.add(boothLight);
-
-const windowLight = new THREE.PointLight(0xffddb3, 2.45, 5.8, 1.8);
-windowLight.position.set(-2.77, 1.92, 0.34);
-scene.add(windowLight);
-
-// Shadow receiver under the display plinth.
+// Soft contact at the plinth and a seamless backdrop. Computing this once
+// per lighting change avoids a post-processing pass and hard shadow cutoffs.
+const backdrop = document.createElement('canvas');
+backdrop.width = backdrop.height = 512;
+const groundMap = new THREE.CanvasTexture(backdrop);
+groundMap.colorSpace = THREE.SRGBColorSpace;
+groundMap.repeat.setScalar(230 / 22);
+groundMap.offset.setScalar((1 - groundMap.repeat.x) / 2);
 const apron = new THREE.Mesh(
   new THREE.PlaneGeometry(230, 230),
-  new THREE.MeshStandardMaterial({ color: 0x526660, roughness: 0.88 })
+  new THREE.MeshBasicMaterial({ map: groundMap, toneMapped: false })
 );
 apron.rotation.x = -Math.PI / 2;
 apron.position.y = -0.303;
-apron.receiveShadow = true;
 scene.add(apron);
+
+function paintGround(evening) {
+  const ctx = backdrop.getContext('2d');
+  const { width } = backdrop;
+  const image = ctx.createImageData(width, width);
+  const base = evening ? [12, 20, 30] : [20, 41, 37];
+  const light = evening ? [30, 36, 41] : [69, 70, 68];
+  const edge = evening ? [31, 17, 7] : [92, 67, 38];
+  for (let j = 0, offset = 0; j < width; j++) {
+    const z = (j / width - 0.5) * 22;
+    for (let i = 0; i < width; i++) {
+      const x = (i / width - 0.5) * 22;
+      const distance = Math.hypot(Math.max(0, Math.abs(x) - 3.755), Math.max(0, Math.abs(z) - 2.855));
+      const contact = 1 - 0.47 * Math.exp(-distance / 0.1) - 0.34 * Math.exp(-distance / 0.75);
+      const pool = Math.exp(-((x - 0.8) ** 2 + (z - 0.4) ** 2) / 32);
+      const glow = Math.exp(-((x + 3.4) ** 2 / 4 + (z - 0.8) ** 2 / 10));
+      for (let k = 0; k < 3; k++) {
+        image.data[offset++] = (base[k] + light[k] * pool + edge[k] * glow) * contact;
+      }
+      image.data[offset++] = 255;
+    }
+  }
+  ctx.putImageData(image, 0, 0);
+  groundMap.needsUpdate = true;
+}
 
 // Give the supplied fittings a supporting wall, notches for the window
 // and door, and a presentation base. Keep scenery out of the inspector.
@@ -157,153 +186,338 @@ const loader = new GLTFLoader();
 const prototypeCache = new Map();
 const clickable = [];
 
-async function loadPropPrototype(id) {
+// Use the full kit layout when launched under starters/threejs. A standalone
+// copy can instead keep parts/ beside index.html. No remote fetch on startup.
+const placementPath = new URL('.', document.baseURI).pathname;
+const localRoots = /\/starters\/threejs\/$/.test(placementPath) ? ['../../parts', './parts'] : ['./parts'];
+const publicRoot = 'https://loopfunder.github.io/cozy-cafe-kit/parts';
+let preferredFormat = 'glb';
+async function loadPropPrototype(id, online) {
   if (prototypeCache.has(id)) return prototypeCache.get(id);
-  const candidates = [
-    `${LOCAL_ASSET_BASE}/${id}/part.glb`,
-    `${LOCAL_ASSET_BASE}/${id}/part.gltf`,
-    `${LIVE_CDN_BASE}/${id}/part.glb`,
-  ];
-  for (const url of candidates) {
-    try {
-      const gltf = await loader.loadAsync(url);
-      gltf.scene.traverse((node) => {
-        if (node.isMesh) {
+  const formats = preferredFormat === 'glb' ? ['glb', 'gltf'] : ['gltf', 'glb'];
+  for (const root of online ? [publicRoot] : localRoots) {
+    for (const format of formats) {
+      try {
+        const gltf = await loader.loadAsync(root + '/' + id + '/part.' + format);
+        gltf.scene.traverse((node) => {
+          if (!node.isMesh) return;
           node.castShadow = !node.material.transparent;
           node.receiveShadow = true;
-        }
-      });
-      prototypeCache.set(id, gltf.scene);
-      return gltf.scene;
-    } catch {
-      // Try next fallback URL
+        });
+        preferredFormat = format;
+        prototypeCache.set(id, gltf.scene);
+        return gltf.scene;
+      } catch {
+        // Some checkouts supply only glTF and some downloads supply only GLB.
+      }
     }
   }
-  throw new Error(`Could not load prop ${id}`);
+  throw new Error(id);
 }
 
 function placeInstance(proto, entry) {
   const clone = proto.clone(true);
-  clone.position.set(entry.position[0], entry.position[1], entry.position[2]);
+  clone.position.fromArray(entry.position);
   clone.rotation.y = THREE.MathUtils.degToRad(entry.rotation_y_deg || 0);
   clone.userData = { id: entry.id, title: entry.title || entry.id };
   scene.add(clone);
   clickable.push(clone);
 }
 
-async function boot() {
-  const layout = await fetch(new URL('./cafe-layout.json', import.meta.url)).then((r) => r.json());
-  addCutaway(layout);
+// Bake soft ambient contact from the actual placement vertices, once.
+// Projection in world space keeps the shared tile materials and UVs intact.
+function addContacts(receiver, level, ids, surface) {
+  const size = 1024;
+  const mask = document.createElement('canvas');
+  mask.width = mask.height = size;
+  const ctx = mask.getContext('2d');
+  const point = new THREE.Vector3();
+  if (!('filter' in ctx)) return; // Direct shadows still work without canvas filters.
+  const radius = level === 0 ? 3 : 1;
+  const marks = new Set();
+  for (const prop of clickable) {
+    if (!ids.includes(prop.userData.id)) continue;
+    prop.updateMatrixWorld(true);
+    prop.traverse((mesh) => {
+      if (!mesh.isMesh) return;
+      const positions = mesh.geometry.attributes.position;
+      for (let i = 0; i < positions.count; i++) {
+        point.fromBufferAttribute(positions, i).applyMatrix4(mesh.matrixWorld);
+        if (Math.abs(point.y - level) > 0.04) continue;
+        const x = Math.round((point.x / 8 + 0.5) * size);
+        const y = Math.round((0.5 - point.z / 8) * size);
+        const key = x + size * y;
+        if (marks.has(key)) continue;
+        marks.add(key);
+        ctx.fillRect(x - radius, y - radius, 2 * radius + 1, 2 * radius + 1);
+      }
+    });
+  }
+  const paint = document.createElement('canvas');
+  paint.width = paint.height = size;
+  const brush = paint.getContext('2d');
+  brush.fillStyle = 'white';
+  brush.fillRect(0, 0, size, size);
+  const passes = level === 0 ? [[10, 0.85], [2, 0.62]] : [[4, 0.61], [1.5, 0.54]];
+  for (const [blur, strength] of passes) {
+    brush.filter = 'blur(' + blur + 'px)';
+    brush.globalAlpha = strength;
+    brush.drawImage(mask, 0, 0);
+  }
+  const contact = new THREE.CanvasTexture(paint);
+  for (const prop of clickable) {
+    if (prop.userData.id !== receiver) continue;
+    prop.traverse((mesh) => {
+      if (!mesh.isMesh || (surface && !mesh.name.includes(surface))) return;
+      mesh.material.onBeforeCompile = (shader) => {
+        shader.uniforms.contact = { value: contact };
+        shader.vertexShader = 'varying vec2 contactUV;\n' + shader.vertexShader.replace('#include <project_vertex>',
+          '#include <project_vertex>\n contactUV = (modelMatrix * vec4(transformed, 1.0)).xz / 8.0 + 0.5;');
+        shader.fragmentShader = 'varying vec2 contactUV; uniform sampler2D contact;\n' +
+          shader.fragmentShader.replace('#include <opaque_fragment>',
+            'outgoingLight *= texture2D(contact, contactUV).r;\n #include <opaque_fragment>');
+      };
+    });
+  }
+}
+
+let readyText = '';
+async function boot(online = false) {
+  missing.hidden = true;
+  hud.hidden = false;
+  statusEl.textContent = 'Loading the café…';
+  const response = await fetch(new URL('./cafe-layout.json', import.meta.url));
+  if (!response.ok) throw new Error('Missing cafe-layout.json');
+  const layout = await response.json();
   const titles = new Map(layout.placements.map(({ id, title }) => [id, title]));
   const extras = (layout.extra_instances || []).map((row) => ({ title: titles.get(row.id), ...row }));
   const allEntries = [...layout.placements, ...extras];
   const uniqueIds = [...new Set(allEntries.map((e) => e.id))];
-  let loaded = 0;
-
-  await Promise.all(
-    uniqueIds.map(async (id) => {
-      const proto = await loadPropPrototype(id);
-      loaded++;
-      statusEl.textContent = `Loaded ${loaded} / ${uniqueIds.length} unique cafe props…`;
-      for (const entry of allEntries) {
-        if (entry.id === id) placeInstance(proto, entry);
-      }
-    })
-  );
-  // The props stay put as the camera moves. Cache the completed shadow map.
+  if (!uniqueIds.length || uniqueIds.some((id) => !/^c\d{3}$/.test(id))) throw new Error('Check the layout IDs');
+  try {
+    // Probe once for the format, so an offline checkout needs just one
+    // missing-GLB response to switch the remaining requests to .gltf.
+    await loadPropPrototype(uniqueIds[0], online);
+    let loaded = 1;
+    const pending = await Promise.allSettled(uniqueIds.slice(1).map(async (id) => {
+      await loadPropPrototype(id, online);
+      statusEl.textContent = 'Loaded ' + (++loaded) + ' of ' + uniqueIds.length + ' café props…';
+    }));
+    const failed = pending.find((result) => result.status === 'rejected');
+    if (failed) throw failed.reason;
+  } catch (err) {
+    document.getElementById('details').textContent = 'Could not load ' + err.message + ' from ' +
+      (online ? 'the public collection.' : 'the local files.');
+    notifyHost('cozy-cafe-error');
+    missing.hidden = false;
+    hud.hidden = true;
+    statusEl.textContent = 'Waiting for the model files';
+    document.getElementById('btn-retry').focus();
+    return;
+  }
+  addCutaway(layout);
+  allEntries.forEach((entry) => placeInstance(prototypeCache.get(entry.id), entry));
+  addContacts('c023', 0, ['c004', 'c005', 'c006', 'c007', 'c008', 'c009', 'c017', 'c018', 'c021', 'c022', 'c024', 'c025', 'c029', 'c030']);
+  addContacts('c006', 0.7401, ['c012', 'c013', 'c026'], 'marble_top');
+  addContacts('c004', 0.944, ['c001', 'c002', 'c003', 'c015', 'c016'], 'counter_marble');
   renderer.shadowMap.autoUpdate = false;
   renderer.shadowMap.needsUpdate = true;
-  statusEl.textContent = `Ready · ${uniqueIds.length} unique props · ${allEntries.length} placed`;
+  readyText = 'Ready · ' + uniqueIds.length + ' unique props · ' + allEntries.length + ' placed';
+  statusEl.textContent = readyText;
+  requestFrame();
+  requestAnimationFrame(() => notifyHost('cozy-cafe-ready'));
+}
+function start(online = false) {
+  boot(online).catch((err) => {
+    statusEl.textContent = 'Load error: ' + err.message;
+    notifyHost('cozy-cafe-error');
+  });
+}
+document.getElementById('btn-retry').onclick = () => start();
+document.getElementById('btn-public').onclick = () => start(true);
+
+// Keep the readout and camera controls clear of the plinth. Close-ups use
+// a wider vertical field on narrow screens, with the lens on the subject.
+let view = 'hero';
+function setView(name) {
+  controls.enableDamping = false;
+  controls.update();
+  const top = hud.getBoundingClientRect().bottom;
+  const bottom = innerHeight - statusEl.getBoundingClientRect().top;
+  const portrait = camera.aspect < 0.88;
+  camera.fov = name === 'hero' ? 42 :
+    THREE.MathUtils.clamp(THREE.MathUtils.radToDeg(2 * Math.atan(0.253 / camera.aspect)), 42, 65);
+  let shift = (bottom - top) / 2;
+  if (name === 'hero') {
+    const visible = Math.max(innerHeight - top - bottom, innerHeight * 0.4);
+    const distance = Math.max(1.04, 1.18 / camera.aspect, 0.87 * innerHeight / visible);
+    controls.target.set(-0.1, 0.731, -0.1);
+    camera.position.set(6.05, 4.12, 8.75).multiplyScalar(distance).add(controls.target);
+    shift += 0.042 * innerHeight / distance;
+  } else if (name === 'bar') {
+    if (camera.aspect < 0.65) camera.position.set(0.64, 1.7, 2.24);
+    else camera.position.set(portrait ? 0.82 : 1.05, 1.7, portrait ? 2.23 : 2.18);
+    controls.target.set(portrait ? 0.217 : 0.75, 1.055, -0.54);
+  } else {
+    camera.position.set(-0.28, 1.47, 1.145);
+    controls.target.set(portrait ? -1.57 : -1.72, 0.73, portrait ? -0.17 : -0.25);
+  }
+  camera.setViewOffset(innerWidth, innerHeight, 0, shift, innerWidth, innerHeight);
+  controls.update();
+  controls.enableDamping = true;
+  view = name;
+  updateViewButtons();
+  requestFrame();
+}
+function updateViewButtons() {
+  for (const name of ['hero', 'bar', 'booth']) {
+    const button = document.getElementById('btn-' + name);
+    button.classList.toggle('active', name === view);
+    button.setAttribute('aria-pressed', String(view === name));
+  }
+}
+function manualView() {
+  if (view) {
+    view = null;
+    updateViewButtons();
+  }
+}
+for (const name of ['hero', 'bar', 'booth']) {
+  document.getElementById('btn-' + name).onclick = () => {
+    if (readyText) statusEl.textContent = readyText;
+    setView(name);
+  };
 }
 
-// Click inspector
+let evening = false;
+const lightButton = document.getElementById('btn-lights');
+function setLighting(isEvening) {
+  evening = isEvening;
+  lightButton.classList.toggle('active', evening);
+  lightButton.setAttribute('aria-pressed', String(evening));
+  sun.intensity = evening ? 0.62 : 3.45;
+  sun.color.setHex(evening ? 0x9fbffa : 0xffe2bb);
+  hemi.intensity = evening ? 0.43 : 0.8;
+  barLight.intensity = caseLight.intensity = evening ? 2.5 : 1.38;
+  boothLight.intensity = evening ? 2.1 : 0.85;
+  sconce.intensity = evening ? 0.29 : 0.1;
+  windowLight.intensity = evening ? 0.95 : 3.6;
+  windowLight.color.setHex(evening ? 0x759be8 : 0xffe4bc);
+  const ctx = sky.getContext('2d');
+  const gradient = ctx.createLinearGradient(0, 0, 0, sky.height);
+  gradient.addColorStop(0, evening ? '#20314f' : '#fffced');
+  gradient.addColorStop(0.62, evening ? '#536d97' : '#ffe9c4');
+  gradient.addColorStop(1, evening ? '#c28e76' : '#dcad80');
+  ctx.fillStyle = gradient;
+  ctx.fillRect(0, 0, sky.width, sky.height);
+  skyMap.needsUpdate = true;
+  scene.environmentIntensity = evening ? 0.13 : 0.23;
+  scene.background.setHex(evening ? 0x0c141e : 0x142925);
+  scene.fog.color.copy(scene.background);
+  paintGround(evening);
+  requestFrame();
+}
+lightButton.onclick = () => setLighting(!evening);
+
+// Inspect taps and clicks, never a pan, pinch or orbit. Include the shell
+// in the ray test so a prop behind a closed wall cannot be picked through it.
 const raycaster = new THREE.Raycaster();
 const pointer = new THREE.Vector2();
-renderer.domElement.addEventListener('pointerdown', (e) => {
-  pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
-  pointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
-  raycaster.setFromCamera(pointer, camera);
-  const hits = raycaster.intersectObjects(clickable, true);
-  if (hits.length) {
-    let obj = hits[0].object;
-    while (obj && !obj.userData?.id) obj = obj.parent;
-    if (obj?.userData?.id) {
-      statusEl.textContent = `${obj.userData.id.toUpperCase()} · ${obj.userData.title} · CC0-1.0`;
-    }
+const canvas = renderer.domElement;
+let tap = null;
+canvas.addEventListener('pointerdown', (e) => {
+  tap = e.isPrimary && e.button === 0 ? { id: e.pointerId, x: e.clientX, y: e.clientY } : null;
+  if (!tap) manualView();
+});
+canvas.addEventListener('pointermove', (e) => {
+  if (tap && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) > 5) {
+    tap = null;
+    manualView();
   }
 });
+canvas.addEventListener('pointercancel', () => { tap = null; });
+canvas.addEventListener('wheel', manualView, { passive: true });
+canvas.addEventListener('pointerup', (e) => {
+  const press = tap;
+  tap = null;
+  if (!press || e.pointerId !== press.id || !readyText ||
+      Math.hypot(e.clientX - press.x, e.clientY - press.y) > 5) return;
+  const rect = canvas.getBoundingClientRect();
+  pointer.set((e.clientX - rect.left) / rect.width * 2 - 1, 1 - (e.clientY - rect.top) / rect.height * 2);
+  raycaster.setFromCamera(pointer, camera);
+  let node = raycaster.intersectObjects(scene.children, true)[0]?.object;
+  while (node && !node.userData.id) node = node.parent;
+  if (!node) { statusEl.textContent = readyText; return; }
+  const { id, title } = node.userData;
+  statusEl.textContent = id.toUpperCase() + ' · ' + title + (embedded ? '' : ' · CC0-1.0');
+  if (/^c(?:00[1-9]|0[12]\d|030)$/.test(id)) notifyHost('cozy-cafe-select', id);
+});
 
-// Camera presets & evening toggle
-const setView = (activeBtn, pos, tgt) => {
-  if (activeBtn === 'btn-hero') {
-    frameRoom();
-  } else {
-    camera.position.set(...pos);
-    controls.target.set(...tgt);
-    controls.update();
+function notifyHost(type, id) {
+  if (embedded && parent !== window && location.origin !== 'null') {
+    parent.postMessage(id ? { type, id } : { type }, location.origin);
   }
-  document.querySelectorAll('.hud button').forEach((b) => {
-    if (b.id !== 'btn-lights') b.classList.toggle('active', b.id === activeBtn);
-  });
-};
-document.getElementById('btn-hero').onclick = () => setView('btn-hero');
-document.getElementById('btn-bar').onclick = () => setView('btn-bar', [0.39, 1.63, 2.022], [0.704, 1.07, -0.57]);
-document.getElementById('btn-booth').onclick = () => setView('btn-booth', [0.25, 1.42, 1.45], [-1.55, 0.72, -0.45]);
+}
 
-let evening = false;
-document.getElementById('btn-lights').onclick = (e) => {
-  evening = !evening;
-  e.target.classList.toggle('active', evening);
-  sun.intensity = evening ? 0.26 : 2.35;
-  hemi.intensity = evening ? 0.34 : 1.05;
-  barLight.intensity = evening ? 5.3 : 4.5;
-  boothLight.intensity = evening ? 3.8 : 2.25;
-  windowLight.intensity = evening ? 0.8 : 2.45;
-  skyPane.color.setHex(evening ? 0x496080 : 0xffdfa6);
-  scene.environmentIntensity = evening ? 0.18 : 0.32;
-  scene.background.setHex(evening ? 0x0f0b09 : 0x293734);
-  scene.fog.color.copy(scene.background);
-};
-
-// Smooth WASD walk controls
+// Draw as the camera moves, then leave the GPU idle.
+let scheduled = false;
+function requestFrame() {
+  if (!scheduled) {
+    scheduled = true;
+    requestAnimationFrame(animate);
+  }
+}
 const keys = new Set();
-window.addEventListener('keydown', (e) => keys.add(e.code));
-window.addEventListener('keyup', (e) => keys.delete(e.code));
 const forward = new THREE.Vector3();
 const right = new THREE.Vector3();
+const move = new THREE.Vector3();
 let previous = performance.now();
-
-function animate() {
-  requestAnimationFrame(animate);
-  const now = performance.now();
-  const dt = Math.min((now - previous) / 1000, 0.05);
-  previous = now;
-  const speed = 2.6 * dt;
-  camera.getWorldDirection(forward);
-  forward.y = 0;
-  forward.normalize();
-  right.crossVectors(forward, camera.up).normalize();
-  const move = new THREE.Vector3();
-  if (keys.has('KeyW')) move.addScaledVector(forward, speed);
-  if (keys.has('KeyS')) move.addScaledVector(forward, -speed);
-  if (keys.has('KeyD')) move.addScaledVector(right, speed);
-  if (keys.has('KeyA')) move.addScaledVector(right, -speed);
-  if (move.lengthSq() > 0) {
+window.addEventListener('keydown', (e) => {
+  if (e.metaKey || e.ctrlKey || e.altKey || !['KeyW', 'KeyA', 'KeyS', 'KeyD'].includes(e.code)) return;
+  if (!keys.size) previous = performance.now();
+  keys.add(e.code);
+  manualView();
+  requestFrame();
+});
+window.addEventListener('keyup', (e) => keys.delete(e.code));
+window.addEventListener('blur', () => { keys.clear(); tap = null; });
+function animate(now) {
+  scheduled = false;
+  if (keys.size) {
+    const dt = THREE.MathUtils.clamp((now - previous) / 1000, 0, 0.05);
+    previous = now;
+    camera.getWorldDirection(forward);
+    forward.y = 0;
+    forward.normalize();
+    right.crossVectors(forward, camera.up);
+    move.set(0, 0, 0);
+    if (keys.has('KeyW')) move.add(forward);
+    if (keys.has('KeyS')) move.sub(forward);
+    if (keys.has('KeyA')) move.sub(right);
+    if (keys.has('KeyD')) move.add(right);
+    move.setLength(2.6 * dt);
     camera.position.add(move);
     controls.target.add(move);
+    requestFrame();
   }
   controls.update();
   scene.fog.near = camera.position.distanceTo(controls.target) + 5;
   scene.fog.far = scene.fog.near + 26;
   renderer.render(scene, camera);
 }
+controls.addEventListener('change', requestFrame);
 
-window.addEventListener('resize', () => {
-  camera.aspect = window.innerWidth / window.innerHeight;
+function resize() {
+  const ratio = Math.min(2, Math.max(devicePixelRatio, 1.4), Math.sqrt(3200000 / (innerWidth * innerHeight)));
+  renderer.setPixelRatio(ratio);
+  renderer.setSize(innerWidth, innerHeight);
+  camera.clearViewOffset();
+  camera.aspect = innerWidth / innerHeight;
   camera.updateProjectionMatrix();
-  if (document.getElementById('btn-hero').classList.contains('active')) frameRoom();
-  renderer.setSize(window.innerWidth, window.innerHeight);
-});
-
-boot().catch((err) => { statusEl.textContent = `Load error: ${err.message}`; });
-animate();
+  if (view) setView(view);
+  requestFrame();
+}
+window.addEventListener('resize', resize);
+resize();
+setLighting(false);
+start();

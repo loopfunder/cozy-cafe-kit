@@ -3,6 +3,8 @@ extends Node3D
 ## Supports both pre-imported PackedScenes (res://assets/parts/cXXX/part.glb)
 ## and runtime GLTFDocument loading from local filesystem folders.
 
+const CafeCutaway = preload("res://scripts/cafe_cutaway.gd")
+
 @export_file("*.json") var layout_path: String = "res://cafe_layout.json"
 @export var assets_dir: String = "res://assets/parts"
 @export var generate_trimesh_colliders: bool = true
@@ -23,6 +25,8 @@ func _ready() -> void:
 	var entries: Array = []
 	entries.append_array(layout.get("placements", []))
 	entries.append_array(layout.get("extra_instances", []))
+
+	CafeCutaway.build(self, layout, entries)
 
 	var placed_count := 0
 	for entry in entries:

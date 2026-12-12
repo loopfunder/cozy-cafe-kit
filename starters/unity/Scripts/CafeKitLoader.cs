@@ -23,6 +23,8 @@ namespace Loopfunder.CozyCafeKit
         [Header("Scene Setup")]
         public bool addMeshColliders = true;
         public bool spawnWarmCafeLights = true;
+        [Tooltip("Add the storefront, fixture supports and display base from the Three.js starter.")]
+        public bool addCutaway = true;
 
         [Serializable]
         private class PlacementEntry
@@ -103,10 +105,31 @@ namespace Loopfunder.CozyCafeKit
                 placed++;
             }
 
+            if (addCutaway)
+            {
+                var window = all.Find(row => row.id == "c021");
+                var door = all.Find(row => row.id == "c022");
+                if (window != null && door != null)
+                {
+                    // Keep the supports in the shared layout's right-handed coordinates.
+                    var anchors = new List<Vector3>();
+                    foreach (var row in all)
+                    {
+                        if (row.id == "c010" || row.id == "c019")
+                            anchors.Add(new Vector3(row.position[0], row.position[1], row.position[2]));
+                    }
+                    root.AddComponent<CafeCutaway>().Build(window.position[2], door.position[2], anchors.ToArray());
+                }
+            }
+
             if (spawnWarmCafeLights)
             {
-                CreateWarmPointLight(root.transform, "EspressoBarPendantLight", new Vector3(0.65f, 2.12f, 0.45f), new Color(1.0f, 0.78f, 0.48f), 3.2f, 7.5f);
-                CreateWarmPointLight(root.transform, "BistroBoothLampLight", new Vector3(-1.55f, 2.05f, 0.35f), new Color(1.0f, 0.75f, 0.45f), 2.4f, 6.5f);
+                CreateWarmPointLight(root.transform, "EspressoBarPendantLight",
+                    new Vector3(0.69f, 2.14f, -0.20f), new Color(1f, .835f, .63f), 2.25f, 6f);
+                CreateWarmPointLight(root.transform, "BistroBoothLampLight",
+                    new Vector3(-1.55f, 2.05f, .35f), new Color(1f, .80f, .58f), 1.45f, 5f);
+                CreateWarmPointLight(root.transform, "WindowLight",
+                    new Vector3(-2.77f, 1.92f, -.34f), new Color(1f, .895f, .74f), 1.8f, 5.8f);
             }
 
             Debug.Log($"[CozyCafeKit] Assembled {placed} prop instances across 30 cafe kit assets.");

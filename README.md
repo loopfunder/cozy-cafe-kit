@@ -2,7 +2,7 @@
 
 A cohesive 30-piece public-domain (`CC0-1.0`) 3D cozy cafe prop kit built deterministically in Blender 5.3.0 with a shared 17-material 1K PBR library (`kit/materials/manifest.json`), full `.gltf` + `.glb` + `.usdz` exports, and ready-to-run **Three.js**, **Godot 4**, and **Unity URP** starter templates.
 
-- **Live interactive 3D showcase & 1-click starter downloads:** https://loopfunder.github.io/cozy-cafe-kit/
+- **Interactive room and starter downloads** https://loopfunder.github.io/cozy-cafe-kit/
 - **Project board:** https://loopfunder.com/help-build/cozy-cafe-kit
 - **Machine-readable catalog:** https://loopfunder.github.io/cozy-cafe-kit/catalog.json
 
@@ -20,10 +20,15 @@ All props are modeled to real-world meter scale, grounded at `y = 0` (`+Y` up in
 - **Lighting & Signage:** `c005` Chalkboard Menu Easel, `c010` Pendant Globe Lamp, `c011` Warm Wall Sconce, `c025` Outdoor Bistro Chalkboard, `c027` Vintage Wall Clock, `c028` Warm Illuminated Open Sign
 - **Architecture, Greenery & Decor:** `c017` Wooden Bookshelf Wall Unit, `c018` Potted Monstera Plant, `c019` Hanging Pothos Planter, `c020` Striped Cafe Storefront Awning, `c021` Arched Paned Window Frame, `c022` Paneled Cafe Door, `c023` Checkered Floor Tile Slab, `c024` Wainscoting Wall Panel, `c029` Coffee Bean Burlap Sack, `c030` Wooden Coat Rack
 
-### Ready-to-Run Engine Starters (`starters/`)
-- **`starters/threejs/`** — Walkable Three.js + Vite cafe scene loading all 30 props from `cafe-layout.json` with orbit/WASD controls, click-to-inspect, and daytime/evening lighting.
-- **`starters/godot4/`** — Godot 4.3+ `project.godot`, `scenes/main.tscn`, and `scripts/cafe_kit_loader.gd` with automatic trimesh collision generation and WASD camera.
-- **`starters/unity/`** — Unity URP `CafeKitLoader.cs` + `CafeOrbitCamera.cs` with glTFast setup, MeshColliders, and warm interior lights.
+### Open the room
+
+The scene uses 48 placements of 30 props. Each engine adds the same cutaway wall, plinth, window and overhead supports. The standalone template ZIPs contain code and layout files. Use the full kit for the models.
+
+| Engine | Opening view | First step |
+| --- | --- | --- |
+| [Three.js](starters/threejs/README.md) | [Browser](shots/starter-threejs.jpg) | Serve the extracted kit locally and open `starters/threejs/`. Three.js is included. |
+| [Godot](starters/godot4/README.md) | [Godot 4.8](shots/starter-godot4.jpg) | Import `starters/godot4/project.godot` and press F5. |
+| [Unity](starters/unity/README.md) | [Unity 2022.3 URP](shots/starter-unity.jpg) | Use glTFast to import the 30 GLBs into the Resources folders in the guide. |
 
 ## Rebuilding Any Prop Locally
 
@@ -38,3 +43,4 @@ node tools/desk-check/local.mjs parts/c001
 ## Licences
 - **3D assets & textures (`parts/`, `kit/materials/`):** `CC0-1.0` Public Domain (see `LICENSE-ASSETS`).
 - **Build scripts, site, and engine starter code:** `Apache-2.0` (see `LICENSE`).
+- **Three.js and bundled add-ons** retain their [MIT licence](starters/threejs/vendor/THREE-LICENSE.txt).
