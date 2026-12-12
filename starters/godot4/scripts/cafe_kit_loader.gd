@@ -42,6 +42,12 @@ func _ready() -> void:
 			_attach_colliders(instance)
 		placed_count += 1
 
+	# The unparented templates are only needed while building this layout.
+	# Placed duplicates keep their own references to the shared mesh resources.
+	for template in _scene_cache.values():
+		template.free()
+	_scene_cache.clear()
+
 	print("CozyCafeKit: Assembled %d prop instances across 30 kit pieces." % placed_count)
 
 

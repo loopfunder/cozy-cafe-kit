@@ -50,6 +50,10 @@ namespace Loopfunder.CozyCafeKit
         [ContextMenu("Build Cozy Cafe Scene")]
         public void BuildCafeScene()
         {
+            // A scene built from the editor menu is already populated at Play.
+            const string rootName = "CozyCafeSceneRoot";
+            if (transform.Find(rootName) != null) return;
+
             TextAsset layoutAsset = Resources.Load<TextAsset>(layoutResourcePath);
             if (layoutAsset == null)
             {
@@ -64,7 +68,7 @@ namespace Loopfunder.CozyCafeKit
                 return;
             }
 
-            GameObject root = new GameObject("CozyCafeSceneRoot");
+            GameObject root = new GameObject(rootName);
             root.transform.SetParent(transform, false);
 
             var all = new List<PlacementEntry>(layout.placements);
@@ -80,9 +84,10 @@ namespace Loopfunder.CozyCafeKit
                 if (prefab == null)
                     continue;
 
-                // Convert right-handed glTF (+X right, +Y up, +Z toward viewer) to Unity left-handed (+X right, +Y up, -Z flipped)
+                // glTFast imports geometry with X reflected. Rotate it a half turn
+                // to match this layout's reflected Z, then apply the mirrored yaw.
                 Vector3 unityPos = new Vector3(entry.position[0], entry.position[1], -entry.position[2]);
-                Quaternion unityRot = Quaternion.Euler(0f, -entry.rotation_y_deg, 0f);
+                Quaternion unityRot = Quaternion.Euler(0f, 180f - entry.rotation_y_deg, 0f);
 
                 GameObject inst = Instantiate(prefab, unityPos, unityRot, root.transform);
                 inst.name = $"{entry.id}_{(string.IsNullOrEmpty(entry.title) ? "Prop" : entry.title)}";
