@@ -25,6 +25,8 @@ All props are modeled to real-world meter scale, grounded at `y = 0` (`+Y` up in
 
 ## Rebuilding Any Prop Locally
 
+A slot contains exactly `build.py`, `part.gltf` and `part.json`, together up to 8 MiB. Define `build_part()` or `build()` at the top level of the script and keep it within 64 KiB. Use a single-line title of 3–100 characters, `"licence": "CC0-1.0"` and `"attested_original": true` in the metadata.
+
 ```bash
 blender --background --factory-startup --python-exit-code 1 \
   --python tools/build_part.py -- parts/c001 --out parts/c001/part.gltf
