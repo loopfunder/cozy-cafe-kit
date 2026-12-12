@@ -189,38 +189,200 @@ def import_placed(slot_id: str, pos_gltf, rot_y_deg: float, suffix: str = ""):
         r.parent = pivot
 
 
+def dress_showcase(layout):
+    """Build the cutaway room around the authored props, in glTF metres."""
+    # glTF alpha blending approximates clear panes in a rasterizer.
+    # In Cycles let light transmit through the glazed portion as well.
+    for mat in bpy.data.materials:
+        if mat.name.split(".")[0] != "clear_cafe_glass" or not mat.node_tree:
+            continue
+        shader = mat.node_tree.nodes.get("Principled BSDF")
+        if shader:
+            shader.inputs["Transmission Weight"].default_value = .95
+            if "Thin Wall" in shader.inputs:
+                shader.inputs["Thin Wall"].default_value = True
+
+    def material(title, color, roughness, metal=0.0):
+        mat = bpy.data.materials.new(title)
+        if bpy.app.version < (5, 0, 0):
+            mat.use_nodes = True
+        shader = mat.node_tree.nodes.get("Principled BSDF")
+        shader.inputs["Base Color"].default_value = (*color, 1)
+        shader.inputs["Roughness"].default_value = roughness
+        shader.inputs["Metallic"].default_value = metal
+        return mat
+
+    oak = material("Smoked oak case", (.088, .030, .013), .36)
+    pine = material("Bottle green", (.016, .092, .072), .55)
+    wash = material("Limestone wash", (.62, .48, .331), .72)
+    brass = material("Laid brass", (.72, .36, .104), .28, .79)
+    slate = material("Studio sweep", (.17, .221, .208), .88)
+
+    def box(name, mat, position, size, radius=.004):
+        x, height, z = position
+        w, h, d = size
+        bpy.ops.mesh.primitive_cube_add(size=1, location=(x, -z, height))
+        item = bpy.context.object
+        item.name = name
+        item.dimensions = (w, d, h)
+        bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+        item.data.materials.append(mat)
+        if radius:
+            edge = item.modifiers.new("Eased edge", "BEVEL")
+            edge.width = min(radius, min(size) * .35)
+            edge.segments = 3
+            edge.harden_normals = True
+        return item
+
+    # The module has a 39 mm underfloor. Support it on a stepped walnut
+    # presentation base with a continuous brass reveal and a shadow gap.
+    box("Studio", slate, (0, -.328, 0), (180, .05, 180), 0)
+    box("Recessed foot", oak, (0, -.273, 0), (7.14, .06, 5.34), .016)
+    box("Plinth", oak, (0, -.206, 0), (7.51, .074, 5.71), .023)
+    box("Brass stringcourse", brass, (0, -.159, 0), (7.457, .020, 5.657))
+    box("Lacquered fascia", pine, (0, -.094, 0), (7.45, .110, 5.65), .018)
+    for sign in (-1, 1):
+        box("Front nosing", oak, (0, -.021, sign * 2.747), (7.388, .036, .094), .009)
+        box("Side nosing", oak, (sign * 3.647, -.021, 0), (.094, .036, 5.4), .009)
+
+    # Wall returns stop at both jambs. Daylight passes through the
+    # original fanlight and the upper half of the door.
+    box("Back wall", pine, (0, 1.425, -2.725), (7.25, 2.85, .110))
+    for a, b in ((-2.67, -1.21), (.11, .89), (1.81, 2.70)):
+        box("Pier", pine, (-3.565, 1.62, (a + b) / 2), (.108, 3.24, b - a))
+        box("Skirting", oak, (-3.503, .073, (a + b) / 2), (.026, .146, b - a))
+        box("Panel rail", brass, (-3.498, .99, (a + b) / 2), (.026, .015, b - a))
+    box("Door lintel", pine, (-3.565, 2.701, 1.35), (.108, 1.078, .92))
+    box("Transom", pine, (-3.565, 2.738, -.55), (.108, 1.004, 1.32))
+    # A shallow pair of dressed spandrels follows the arch itself.
+    faces, vertices = [], []
+    for i in range(49):
+        angle = math.pi * i / 48
+        y = .55 + .66 * math.cos(angle)
+        z = 1.56 + .66 * math.sin(angle)
+        vertices.extend([(-3.512, y, z), (-3.512, y, 2.236)])
+        if i:
+            j = 2 * i
+            faces.append((j - 2, j - 1, j + 1, j))
+    mesh = bpy.data.meshes.new("Arch reveal")
+    mesh.from_pydata(vertices, [], faces)
+    mesh.update()
+    reveal = bpy.data.objects.new("Painted spandrels", mesh)
+    bpy.context.collection.objects.link(reveal)
+    reveal.data.materials.append(pine)
+    reveal.modifiers.new("Reveal depth", "SOLIDIFY").thickness = .106
+
+    for x, width in ((-2.83, 1.30), (3.095, .82)):
+        for side in (-1, 1):
+            box("Panel stile", oak, (x + side * (width / 2 - .022), 1.36, -2.641), (.044, 2.72, .060))
+            box("Inlaid stile", brass, (x + side * (width / 2 - .022), 1.36, -2.607), (.008, 2.62, .008))
+        for y in (.092, 1.04, 2.671):
+            box("Panel rail", oak, (x, y, -2.641), (width, .076, .060))
+    for h, d, mat in ((.12, .14, oak), (.019, .15, brass)):
+        offset = .5 * h if mat == oak else .12 + .5 * h
+        box("Cornice", mat, (0, 2.75 + offset, -2.658), (7.34, h, d + .135), .008)
+        box("Storefront cornice", mat, (-3.552, 3.24 + offset, -.025), (d + .075, h, 5.56), .008)
+    for z in (-2.64, 2.655):
+        box("End post", oak, (-3.53, 1.62, z), (.206, 3.24, .117), .009)
+        box("Jamb inlay", brass, (-3.421, 1.62, z), (.012, 3.19, .022))
+    for z in (-1.68, -.55, .58):
+        box("Awning bracket", oak, (-3.459, 2.748, z), (.114, .938, .081))
+    for z in (-2.41, -2.33, -2.25, -2.17, -2.09, -2.01, -1.93, -1.85):
+        box("Reeded timber", oak, (-3.487, 1.65, z), (.046, 3.08, .046), .013)
+
+    # A luminous textile outside the opening gives the glass a warm sky to
+    # reflect. The sun itself still casts shadows through the original panes.
+    shade = wash.node_tree.nodes.get("Principled BSDF")
+    shade.inputs["Emission Color"].default_value = (1, .71, .41, 1)
+    shade.inputs["Emission Strength"].default_value = 2.3
+    for name, z, w, low, high in (("Door light", 1.35, .94, .96, 2.174),
+                                  ("Fanlight", -.55, 1.35, .01, 2.247)):
+        panel = box(name, wash, (-3.63, (low + high) / 2, z), (.012, high - low, w), .002)
+        panel.visible_shadow = False
+    for z, width in ((.50, .47), (2.226, .62)):
+        for h0, h1 in ((.145, .92), (1.08, 2.19)):
+            for sign in (-1, 1):
+                box("Inner jamb", oak, (-3.489, (h0 + h1) / 2, z + sign * width / 2), (.043, h1 - h0, .024))
+            for h in (h0, h1):
+                box("Jamb rail", oak, (-3.489, h, z), (.043, .024, width + .024))
+    for z in (.864, 1.836):
+        box("Portal", oak, (-3.485, 1.121, z), (.044, 2.242, .095))
+        box("Bronze reveal", brass, (-3.46, 1.121, z), (.006, 2.228, .009))
+    for h, height, mat in ((2.21, .098, oak), (2.265, .012, brass), (2.30, .05, oak)):
+        box("Hood", mat, (-3.410, h, 1.35), (.20, height, 1.16))
+
+    # Show only the three cantilevers that carry ceiling fittings in the cutaway.
+    for row in layout["placements"] + layout["extra_instances"]:
+        if row["id"] not in {"c010", "c019"}:
+            continue
+        x, _, z = row["position"]
+        length = 2.62 + z + .096
+        box("Pendant cantilever", oak, (x, 2.894, -2.62 + length / 2), (.104, .088, length), .011)
+        box("End cap", brass, (x, 2.894, z + .099), (.11, .092, .015))
+
+
+def light_showcase(layout):
+    rows = layout["placements"] + layout["extra_instances"]
+    add_area_light("Late sun", (-5.0, 1.25, 3.1), (0.1, -.80, .10), 970, 1.35, (1, .77, .49))
+    # Low raking light enters the upper panes and falls across the bar.
+    rays = add_area_light("Window spill", (-4.55, .52, 2.08), (.52, .85, .78),
+                          440, .485, (1, .74, .40))
+    rays.data.spread = math.radians(56)
+    rays.visible_glossy = False
+    door = add_area_light("Door spill", (-3.86, -1.18, 1.68), (-1.83, -.80, .13),
+                          63, .28, (1, .75, .5))
+    door.data.spread = math.radians(65)
+    door.visible_glossy = False
+    key = add_area_light("Bar key", (.72, -1.48, 2.45), (.91, .4, 1.02),
+                         102, 1.72, (1, .86, .74))
+    key.data.spread = math.radians(73)
+    key.visible_glossy = False
+    sky = add_area_light("Skylight", (1.5, .8, 7.4), (.2, .2, 0), 405, 5.6, (.79, .90, 1))
+    sky.visible_glossy = False
+    add_area_light("Front bounce", (4.4, -5.4, 3.8), (0, 0, 1.15), 255, 4.2, (1, .86, .70))
+    add_area_light("Terrazzo bounce", (-1.1, -5.3, 2.4), (-2.8, 1.3, .84), 122, 2.55, (1, .95, .91))
+    add_area_light("Bistro", (-1.48, .24, 2.04), (-1.55, .43, .80), 52, .66, (1, .63, .32))
+    for row in rows:
+        x, height, z = row["position"]
+        if row["id"] == "c010":
+            # Start just below the visible globe. A broad cone lets
+            # the light from both pendants meet halfway down the counter.
+            cone = add_area_light("Pendant", (x, -z, height - .01), (x, -z, .96),
+                                  49, .32, (1, .67, .35))
+            cone.data.spread = math.radians(97)
+            cone.visible_glossy = False
+        elif row["id"] == "c011":
+            add_area_light("Sconce", (x, -z - .17, height + .11), (x, -z + .1, height - .07),
+                           7.8, .24, (1, .55, .24))
+        elif row["id"] == "c003":
+            # A linear luminaire tucked inside each tier preserves the
+            # silhouettes of the pastries behind the clear-coated glazing.
+            for h, dy in ((.226, -.08), (.395, -.045), (.542, .01)):
+                strip = add_area_light("Bakery strip", (x, -z + dy, height + h),
+                                       (x, -z + dy + .06, height + h - .1),
+                                       2.4, .72, (1, .72, .48))
+                strip.data.shape = "RECTANGLE"
+                strip.data.size_y = .028
+
+
 def render_hero(samples: int = 72):
     layout = json.loads((ROOT / "cafe-layout.json").read_text(encoding="utf-8"))
     bpy.ops.wm.read_factory_settings(use_empty=True)
     scene = bpy.context.scene
     configure_cycles(scene, 1600, 1000, samples=samples, exposure=0.05)
-    setup_warm_studio_world(scene, bg_rgb=(0.13, 0.10, 0.085), strength=0.45)
+    setup_warm_studio_world(scene, bg_rgb=(.18, .22, .26), strength=.55)
 
     for item in layout["placements"]:
         import_placed(item["id"], item["position"], item["rotation_y_deg"])
     for idx, item in enumerate(layout.get("extra_instances", [])):
         import_placed(item["id"], item["position"], item["rotation_y_deg"], suffix=f"_x{idx}")
 
-    # Subtle exterior warm wood deck apron around storefront so there is zero void
-    bpy.ops.mesh.primitive_plane_add(size=18.0, location=(0.0, 0.0, -0.004))
-    ground = bpy.context.active_object
-    mat = bpy.data.materials.new("ExteriorFloorMat")
-    mat.use_nodes = True
-    bsdf = mat.node_tree.nodes.get("Principled BSDF")
-    if bsdf:
-        bsdf.inputs["Base Color"].default_value = (0.14, 0.11, 0.09, 1.0)
-        bsdf.inputs["Roughness"].default_value = 0.82
-    ground.data.materials.append(mat)
-
-    # Golden afternoon sunlight streaming through the left arched storefront window + cozy warm interior cafe lights
-    add_area_light("SunWindowKey", (-5.2, 0.4, 3.6), (0.2, 0.4, 0.6), 980.0, 2.4, (1.0, 0.88, 0.70))
-    add_area_light("CounterWarmFill", (0.8, 0.5, 2.75), (0.6, 0.5, 0.8), 185.0, 1.4, (1.0, 0.84, 0.60))
-    add_area_light("FrontSoftFill", (3.8, -4.4, 3.2), (-0.4, 0.4, 0.9), 260.0, 3.2, (0.94, 0.92, 0.96))
-    add_area_light("BistroBoothGlow", (-1.5, 0.6, 2.35), (-1.5, 0.4, 0.6), 115.0, 0.9, (1.0, 0.82, 0.55))
+    dress_showcase(layout)
+    light_showcase(layout)
 
     cam_cfg = layout["camera"]
     cam_data = bpy.data.cameras.new("HeroCam")
-    cam_data.lens = 35.0
+    cam_data.lens = 36 / (2 * math.tan(math.radians(cam_cfg["fov"]) / 2))
     cam_obj = bpy.data.objects.new("HeroCam", cam_data)
     bpy.context.collection.objects.link(cam_obj)
     scene.camera = cam_obj
