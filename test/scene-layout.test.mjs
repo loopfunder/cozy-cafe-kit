@@ -116,3 +116,11 @@ test('fixtures meet plaster, canopy and table surfaces', () => {
   }
   near(bounds(first('c020'), 'c020_awning_iron').min[1], box('c021').max[1]);
 });
+
+test('the live scene fits its frame even at the mobile minimum height', () => {
+  // When the flex item has auto width, WebKit can transfer its 360px
+  // minimum height through the 4:3 aspect ratio and force a 480px stage.
+  const rule = /\.live-stage\s*\{([^}]*)\}/.exec(read('index.html'))?.[1];
+  assert.ok(rule, 'Missing live stage styles');
+  assert.match(rule, /(?:^|;)\s*(?:width|inline-size)\s*:\s*100%\s*(?:;|$)/);
+});
