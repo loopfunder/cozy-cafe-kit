@@ -1,4 +1,5 @@
 import * as THREE from './vendor/three.js';
+import { shareTextures } from './shared-textures.js';
 const { GLTFLoader, OrbitControls, RoomEnvironment } = THREE;
 
 const container = document.getElementById('app');
@@ -183,6 +184,7 @@ function addCutaway(layout) {
 }
 
 const loader = new GLTFLoader();
+shareTextures(loader);
 const prototypeCache = new Map();
 const clickable = [];
 
