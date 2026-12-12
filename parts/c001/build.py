@@ -4,7 +4,6 @@ Real-world meters, grounded at z=0.0 (+Y up in glTF), >=32 radial segments, 1K P
 """
 import math
 import bmesh
-from mathutils import Matrix, Vector
 from kit.lib.geom import add_box, add_cyl, add_lathe, add_sphere, add_sweep_tube, ground_scene, link_mesh
 
 
@@ -37,7 +36,7 @@ def build_part():
     rail_posts = [(-0.29, -0.09), (0.0, -0.09), (0.29, -0.09), (-0.29, 0.21), (0.0, 0.21), (0.29, 0.21)]
     for px, py in rail_posts:
         add_cyl(bm_brass, (px, py, 0.455), (px, py, 0.520), 0.008, 0.007, segs=32)
-        add_sphere(bm_brass, (px, py, 0.525), 0.011, segs=32, rings=16)
+        add_sphere(bm_brass, (px, py, 0.525), 0.011, segs=32, rings=9)
     # Horizontal gallery rails
     add_cyl(bm_brass, (-0.29, -0.09, 0.505), (0.29, -0.09, 0.505), 0.006, 0.006, segs=32)
     add_cyl(bm_brass, (-0.29, 0.21, 0.505), (0.29, 0.21, 0.505), 0.006, 0.006, segs=32)
@@ -59,10 +58,10 @@ def build_part():
             segs=36,
         )
         # Dual spout under portafilter
-        add_cyl(bm_brass, (gx, -0.135, 0.232), (gx, -0.135, 0.258), 0.012, 0.018, segs=32)
+        add_cyl(bm_brass, (gx, -0.135, 0.217), (gx, -0.135, 0.258), 0.012, 0.018, segs=32)
         add_cyl(bm_brass, (gx - 0.016, -0.135, 0.220), (gx + 0.016, -0.135, 0.220), 0.007, 0.007, segs=32)
         # Group brew lever collar
-        add_cyl(bm_brass, (gx + 0.048, -0.135, 0.31), (gx + 0.072, -0.135, 0.31), 0.010, 0.008, segs=32)
+        add_cyl(bm_brass, (gx + 0.036, -0.135, 0.31), (gx + 0.072, -0.135, 0.31), 0.010, 0.008, segs=32)
     # Twin curved brass steam wands
     for sx in (-1.0, 1.0):
         pts = [
@@ -72,7 +71,7 @@ def build_part():
             (sx * 0.24, -0.165, 0.155),
         ]
         add_sweep_tube(bm_brass, pts, 0.0065, segs=16)
-        add_sphere(bm_brass, (sx * 0.27, -0.11, 0.345), 0.018, segs=32, rings=16)
+        add_sphere(bm_brass, (sx * 0.27, -0.11, 0.345), 0.018, segs=32, rings=9)
     # Twin pressure gauge bezels on front face
     for px in (-0.055, 0.055):
         add_cyl(bm_brass, (px, -0.175, 0.390), (px, -0.194, 0.390), 0.026, 0.024, segs=32)
@@ -97,8 +96,63 @@ def build_part():
         add_cyl(bm_cer, (px, -0.192, 0.390), (px, -0.196, 0.390), 0.021, 0.021, segs=32)
     # Two inverted warming espresso cups sitting flush on top tray
     for cx in (-0.15, -0.02):
-        add_lathe(bm_cer, [(0.032, 0.0), (0.031, 0.03), (0.024, 0.055)], center=(cx, 0.05, 0.459), segs=32)
-    link_mesh("c001_espresso_ceramic", bm_cer, "matte_cream_ceramic", uv_scale=2.5, cyl_uv=True)
+        add_lathe(bm_cer, [(0.032, 0), (0.033, 0.003), (0.030, 0.030), (0.024, 0.050), (0.019, 0.051), (0.019, 0.055)], center=(cx, 0.05, 0.459), segs=32)
+
+        add_sweep_tube(bm_cer, [
+            (cx + .030, .05, .470), (cx + .046, .05, .468),
+            (cx + .052, .05, .479), (cx + .045, .05, .491),
+            (cx + .027, .05, .494),
+        ], .0042, segs=12)
+    link_mesh("c001_espresso_ceramic", bm_cer, "matte_cream_ceramic", uv_scale=2.5)
+
+    # Two pressure dials read at different points in the brewing cycle.
+    scales, needles, enamel = bmesh.new(), bmesh.new(), bmesh.new()
+    for x, angle in ((-.055, math.radians(63)), (.055, math.radians(125))):
+        for i in range(25):
+            a = math.radians(-40 + 260 * i / 24)
+            length = .0048 if i % 4 == 0 else .0027
+            r = .019 - .5 * length
+            add_box(scales, (x + r * math.cos(a), -.1962, .390 + r * math.sin(a)),
+                    (length, .0007, .00086), rot_euler=(0, -a, 0), bevel=0)
+        add_box(needles, (x + .004 * math.cos(angle), -.1966, .390 + .004 * math.sin(angle)),
+                (.0225, .0015, .0017), rot_euler=(0, -angle, 0), bevel=.00032, bevel_segs=1)
+        add_cyl(scales, (x, -.1958, .390), (x, -.198, .390), .0023, .0019)
+
+    # Independent controls for each group. A thumb lever sits above the basket.
+    hardware = bmesh.new()
+    for x in (-.16, .16):
+        add_box(scales, (x, -.187, .390), (.126, .009, .043), bevel=.003)
+        for k in range(4):
+            center = x + (k - 1.5) * .029
+            add_box(enamel, (center, -.192, .388), (.023, .009, .023), bevel=.003)
+            add_box(hardware, (center, -.1959, .389), (.008 + .003 * k, .002, .0022), bevel=.0005)
+        add_cyl(hardware, (x, -.172, .273), (x, -.207, .269), .016, .014)
+        add_cyl(hardware, (x, -.291, .2604), (x, -.297, .2598), .0173)
+        for dx in (-.014, .014):
+            add_cyl(hardware, (x + dx, -.135, .221), (x + dx, -.135, .207), .0054, .0042)
+        add_cyl(scales, (x + .065, -.135, .31), (x + .065, -.198, .305), .0052, .0072)
+        add_cyl(enamel, (x + .065, -.18, .306), (x + .065, -.222, .302), .009, .0105)
+    for side in (-1, 1):
+        add_cyl(scales, (.24 * side, -.165, .157), (.232 * side, -.157, .137), .0087, .0068)
+        # Machine screws, a fine border and a narrow vent in each walnut cheek.
+        for y in (-.093, .173):
+            for z in (.145, .375):
+                add_cyl(hardware, (.353 * side, y, z), (.358 * side, y, z), .0062, .0047)
+        for z in (.166, .354):
+            add_box(hardware, (.3548 * side, .040, z), (.002, .262, .003), bevel=.0005)
+        for j in range(-2, 3):
+            add_box(scales, (.3548 * side, .04, .260 + .018 * j),
+                    (.007, .208 - .022 * abs(j), .010), bevel=.002)
+    # Glazed lining returns light underneath the overhang.
+    add_box(enamel, (0, -.061, .215), (.574, .009, .204), bevel=.003)
+    # Removable rear service plate sits around the boiler louvers.
+    add_box(enamel, (0, .240, .251), (.548, .009, .266), bevel=.003)
+    for z in (.127, .374):
+        add_box(hardware, (0, .245, z), (.518, .004, .004), bevel=.001)
+    link_mesh("c001_gauge_scales", scales, "dark_espresso_iron", uv_scale=3)
+    link_mesh("c001_gauge_needles", needles, "dark_espresso_iron", uv_scale=5)
+    link_mesh("c001_control_enamel", enamel, "sage_glazed_ceramic", uv_scale=2.4)
+    link_mesh("c001_portafilter_trim", hardware, "brushed_brass", uv_scale=2.8)
 
     ground_scene()
 

@@ -4,7 +4,8 @@ Real-world meters, grounded at z=0.0 (+Y up in glTF), >=32 radial segments, 1K P
 """
 import math
 import bmesh
-from kit.lib.geom import add_box, add_cyl, add_lathe, add_sphere, ground_scene, link_mesh
+from mathutils import Matrix, Vector
+from kit.lib.geom import add_box, add_cyl, add_lathe, ground_scene, link_mesh
 
 
 def build_part():
@@ -24,7 +25,7 @@ def build_part():
     add_cyl(bm_iron, (0.0, -0.09, 0.175), (0.0, -0.115, 0.125), 0.020, 0.014, segs=32)
     # Hopper lid rim
     add_cyl(bm_iron, (0.0, 0.03, 0.542), (0.0, 0.03, 0.560), 0.102, 0.098, segs=36, bevel_caps=0.004)
-    link_mesh("c002_grinder_body", bm_iron, "dark_espresso_iron", uv_scale=2.2, cyl_uv=True)
+    link_mesh("c002_grinder_body", bm_iron, "dark_espresso_iron", uv_scale=2.2)
 
     # 2. Brushed Brass Burr Adjustment Collar, Portafilter Fork & Power Switch
     bm_brass = bmesh.new()
@@ -59,9 +60,9 @@ def build_part():
         segs=36,
         close_top=True,
     )
-    link_mesh("c002_grinder_hopper", bm_glass, "clear_cafe_glass", uv_scale=2.0, cyl_uv=True)
+    link_mesh("c002_grinder_hopper", bm_glass, "clear_cafe_glass", uv_scale=2.0, cyl_uv=True, cyl_center=(0, .03))
 
-    # 4. Roasted Coffee Bean Fill Inside Hopper + Walnut Accent Tamper Base
+    # 4. Roasted coffee in the hopper
     bm_beans = bmesh.new()
     add_lathe(
         bm_beans,
@@ -69,12 +70,71 @@ def build_part():
         center=(0.0, 0.03, 0.0),
         segs=36,
     )
-    # Sculpted individual beans crowning the top
-    for i in range(14):
-        a = (2.0 * math.pi * i) / 14.0
-        r = 0.026 + (i % 3) * 0.018
-        add_sphere(bm_beans, (r * math.cos(a), 0.03 + r * math.sin(a), 0.478 + (i % 2) * 0.008), 0.011, scale=(1.2, 0.85, 0.72), segs=32, rings=12)
-    link_mesh("c002_grinder_beans", bm_beans, "warm_walnut_wood", uv_scale=3.0)
+
+    # The top layer of beans follows the slope of the loose grounds. Two halves
+    # meet on either side of a shallow dark groove.
+    coffee = bmesh.new()
+    for i in range(28):
+        a = 2.39996 * i
+        r = .068 * math.sqrt((i + 1) / 28)
+        z = .493 - max(0, r - .035) * (14 / 49)
+        center = Vector((r * math.cos(a), .03 + r * math.sin(a), z))
+        twist = Matrix.Rotation(a * 3.92, 4, 'Z')
+        for side in (-1, 1):
+            pos = center + twist @ Vector((0, side * .0021, 0))
+            world = (Matrix.Translation(pos) @ twist
+                     @ Matrix.Diagonal((.0095, .004, .0046, 1)))
+            bmesh.ops.create_icosphere(coffee, subdivisions=2, radius=1.0, matrix=world)
+    # More beans show along the sides of the sloping hopper.
+    for j in range(5):
+        z = .409 + j * .015
+        r = (.052 + (z - .392) * 26 / 53 if z < .445 else .078 + (z - .445) * 6 / 33)
+        count = 21 + j * 3
+        for i in range(count):
+            a = math.tau * (i + j * .47 + .18 * math.sin(i * 6.77 + j)) / count
+            p = ((r - .001) * math.cos(a), .03 + (r - .001) * math.sin(a),
+                 z + .004 * math.sin(14 * a + j))
+            world = (Matrix.Translation(p) @ Matrix.Rotation(a, 4, 'Z')
+                     @ Matrix.Rotation(.38 * math.sin(i * 3 + j), 4, 'X')
+                     @ Matrix.Diagonal((.0032, .0081, .0052, 1)))
+            bmesh.ops.create_icosphere(coffee, subdivisions=1, radius=1, matrix=world)
+    link_mesh("c002_grinder_beans", bm_beans, "espresso_leather", uv_scale=3.0)
+    link_mesh("c002_dark_roast", coffee, "warm_walnut_wood", uv_scale=5.3)
+
+    # Indexed adjustment collar, fixed pointer and a flush, removable catch tray.
+    marks, plate = bmesh.new(), bmesh.new()
+    for i in range(36):
+        a = math.tau * i / 36
+        height = .013 if i % 3 == 0 else .007
+        add_box(marks, (.08785 * math.sin(a), .03 - .08785 * math.cos(a), .326 + height / 2),
+                (.002, .0016, height), rot_euler=(0, 0, a), bevel=.00028, bevel_segs=1)
+    add_box(plate, (0, -.049, .306), (.009, .007, .017), bevel=.001)
+    for k in range(-5, 6):
+        add_box(marks, (k * .011, -.103, .051),
+                (.0048, .039, .003), bevel=.0007, bevel_segs=1)
+    # Striated case, stepped medallion and dispensing lever on the chute.
+    for side in (-1, 1):
+        for k in range(3):
+            add_box(plate, (.042 * side, -.076, .199 + .011 * k),
+                    (.004, .060, .004), bevel=.001)
+    add_cyl(plate, (0, -.116, .222), (0, -.123, .222), .033, .030, bevel_caps=.001)
+    add_cyl(marks, (0, -.122, .222), (0, -.126, .222), .025)
+    add_cyl(plate, (0, -.123, .222), (0, -.130, .222), .011)
+    add_box(plate, (0, -.131, .206), (.008, .008, .049), rot_euler=(.02, .64, 0), bevel=.002)
+    for i in range(-3, 4):
+        a = i * .38
+        add_box(plate, (.021 * math.sin(a), -.126, .222 + .021 * math.cos(a)),
+                (.0016, .001, .0037), rot_euler=(0, a, 0), bevel=0)
+    link_mesh("c002_grind_index", marks, "dark_espresso_iron", uv_scale=3.0)
+    link_mesh("c002_chute_trim", plate, "brushed_brass", uv_scale=2.6)
+
+    # Side power toggle, rocker surround and a sage enamel band at the base.
+    switch = bmesh.new()
+    add_box(switch, (.089, .030, .105), (.013, .029, .041), bevel=.003)
+    add_box(switch, (.098, .030, .104), (.014, .020, .031),
+            rot_euler=(0, -.235, 0), bevel=.003)
+    add_lathe(switch, [(.086, .051), (.089, .053), (.089, .066), (.086, .068)], center=(0, .03, 0))
+    link_mesh("c002_power_switch", switch, "sage_glazed_ceramic", uv_scale=2.8)
 
     ground_scene()
 
