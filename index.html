@@ -351,39 +351,51 @@
       cursor: pointer;
     }
   </style>
+  <link rel="stylesheet" href="./src/studio/theme.css">
 </head>
 <body>
-  <nav class="banner" aria-label="Project">
-    <a href="https://loopfunder.com/help-build/cozy-cafe-kit">Loopfunder · Project board ↗</a>
-    <a href="https://github.com/loopfunder/cozy-cafe-kit" target="_blank" rel="noopener">GitHub ↗</a>
-  </nav>
+  <nav class="lf-nav" aria-label="Loopfunder">
+  <div class="lf-inner">
+    <a class="lf-brand" href="https://loopfunder.com/"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 44 44" fill="none">
+  <rect width="44" height="44" rx="13" fill="#114a3b"/>
+  <g transform="rotate(-29 22 22)" stroke="#f9f7ef" stroke-width="3.5" stroke-linecap="round">
+    <path d="M22 22c-3-5-5-8-9-8a8 8 0 0 0 0 16c4.5 0 6.3-3.7 9-8s5-8 9-8a8 8 0 0 1 0 16c-2.4 0-4.3-1.1-5.8-3.2"/>
+    <circle cx="31" cy="22" r="2.4" stroke="none" fill="#ffd56b"/>
+  </g>
+</svg>Loopfunder</a>
+    <a class="lf-browse" href="https://loopfunder.com/help-build">All projects</a>
+    <a class="lf-board" href="https://loopfunder.com/help-build/cozy-cafe-kit">Project board <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
+  </div>
+</nav>
 
   <main class="wrap">
-    <header>
+    <header class="kit-cover">
       <div>
         <div class="eyebrow">Blender 5.3 · 30 CC0 models</div>
-        <h1>Cozy Cafe Kit</h1>
+        <h1>Cozy Café Kit</h1>
         <p class="sub">
           Look for the brass dials on the espresso machine and the woven seats by the window. Take the furnished room or pick a single model for your own scene.
         </p>
-      </div>
       <div class="actions">
         <a class="btn btn-primary" href="https://github.com/loopfunder/cozy-cafe-kit/releases/latest">Get the full kit ↓</a>
         <button class="btn" id="tour-shortcut" type="button" aria-controls="live-scene">Explore in 3D</button>
         <a class="btn" href="#starters">Engine starters</a>
       </div>
-    </header>
-
-    <section class="scene-pair" aria-label="Rendered still and live 3D cafe scene">
+      <a class="kit-source" href="https://github.com/loopfunder/cozy-cafe-kit">GitHub ↗</a>
+      </div>
       <figure class="hero-frame">
         <button type="button" class="preview" aria-haspopup="dialog" aria-label="Enlarge the Cycles render">
           <img src="./shots/world.jpg" alt="Assembled 30-piece Cozy Cafe Kit scene rendered in Cycles" data-caption="Assembled 30-Piece Cozy Cafe Scene (1600×1000 Cycles AgX) — all 30 props at real-world meter scale">
         </button>
         <figcaption class="hero-cap">
-          <span><strong>Blender</strong> · Cycles still · Select to enlarge</span>
+          <a class="lf-credit" href="https://github.com/loopfunder/cozy-cafe-kit/blob/3f95474600fb12247a9801b75a40e8f02f20fef4/docs/SCENE.md">Before the doors open <span>Scene credits ↗</span></a>
           <span><a href="./cafe-layout.json">Room layout</a> · <a href="./catalog.json">Model catalog</a></span>
         </figcaption>
       </figure>
+    </header>
+
+    <section class="scene-pair" aria-label="Live 3D cafe scene">
+
       <figure class="hero-frame live-frame">
         <div class="live-stage">
           <div id="live-scene" class="live-scene"></div>
